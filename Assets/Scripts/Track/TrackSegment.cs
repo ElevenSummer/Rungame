@@ -21,13 +21,13 @@ namespace CoinRushVR
 
         private readonly List<Coin> coins = new List<Coin>();
         private readonly List<Obstacle> obstacles = new List<Obstacle>();
+        // 每个障碍槽对应的 6 种主题造型（索引 0-2 为 Low，3-5 为 High）
+        private readonly List<GameObject[]> obstacleVariants = new List<GameObject[]>();
 
         // 材质缓存（共享，避免每段新建材质）
         private static Material matGround;
         private static Material matLaneLine;
         private static Material matCoin;
-        private static Material matLow;
-        private static Material matHigh;
 
         /// <summary>创建段内的固定几何体与槽位，只在段首次创建时调用一次。</summary>
         public void Init()
@@ -41,11 +41,9 @@ namespace CoinRushVR
         private static void EnsureMaterials()
         {
             if (matGround != null) return;
-            matGround = NewMat(new Color(0.24f, 0.27f, 0.31f));
-            matLaneLine = NewMat(new Color(0.85f, 0.88f, 0.92f));
+            matGround = NewMat(new Color(0.62f, 0.74f, 0.88f)); // 云端浅蓝地面
+            matLaneLine = NewMat(new Color(1f, 0.97f, 0.86f));  // 暖白车道线
             matCoin = NewMat(new Color(1f, 0.82f, 0.18f));
-            matLow = NewMat(new Color(0.85f, 0.28f, 0.28f));
-            matHigh = NewMat(new Color(0.20f, 0.55f, 0.85f));
         }
 
         private static Material NewMat(Color color)
@@ -103,13 +101,25 @@ namespace CoinRushVR
 
             for (int i = 0; i < ObstacleSlots; i++)
             {
-                GameObject go = GameObject.CreatePrimitive(PrimitiveType.Cube);
-                go.name = "ObstacleSlot_" + i;
+                // 槽根节点：只承载碰撞盒与判定脚本，不显示几何体
+                GameObject go = new GameObject("ObstacleSlot_" + i);
                 go.transform.SetParent(transform, false);
-                Collider col = go.GetComponent<Collider>();
+                BoxCollider col = go.AddComponent<BoxCollider>();
                 col.isTrigger = true;
                 Obstacle obs = go.AddComponent<Obstacle>();
                 obstacles.Add(obs);
+
+                // 预建 6 种「云端跑道」主题造型，全部默认隐藏
+                GameObject[] variants = new GameObject[6];
+                variants[0] = ObstacleVisuals.MakeCloudPuff(go.transform);
+                variants[1] = ObstacleVisuals.MakeStoneBlock(go.transform);
+                variants[2] = ObstacleVisuals.MakeCrystalCluster(go.transform);
+                variants[3] = ObstacleVisuals.MakeCloudGate(go.transform);
+                variants[4] = ObstacleVisuals.MakeFloatingSlab(go.transform);
+                variants[5] = ObstacleVisuals.MakeCloudBand(go.transform);
+                for (int v = 0; v < variants.Length; v++) variants[v].SetActive(false);
+                obstacleVariants.Add(variants);
+
                 go.SetActive(false);
             }
         }
@@ -180,20 +190,21 @@ namespace CoinRushVR
             bool high = rng.NextDouble() < 0.5;
             obs.kind = high ? ObstacleKind.High : ObstacleKind.Low;
             float x = (lane - 1) * laneWidth;
+            go.transform.localPosition = new Vector3(x, 0f, z);
+            go.transform.localScale = Vector3.one; // 造型自带尺寸，槽根节点保持原尺度
 
-            if (high)
+            // 碰撞盒与判定口径严格分离于造型：Low 占 y 0~0.9，High 占 y 1.25~2.15
+            BoxCollider col = go.GetComponent<BoxCollider>();
+            col.size = new Vector3(laneWidth * 0.85f, 0.9f, 0.5f);
+            col.center = high ? new Vector3(0f, 1.7f, 0f) : new Vector3(0f, 0.45f, 0f);
+
+            // 从该类型的 3 种造型里随机显示一种，其余隐藏（对象池复用，不新建）
+            GameObject[] variants = obstacleVariants[slot];
+            int variantBase = high ? 3 : 0;
+            int chosen = variantBase + rng.Next(0, ObstacleVisuals.LowVariants);
+            for (int v = 0; v < variants.Length; v++)
             {
-                // 高栏：悬空横梁，底边离地约 1.2m，站立会撞、滑铲可通过
-                go.transform.localScale = new Vector3(laneWidth * 0.85f, 0.9f, 0.5f);
-                go.transform.localPosition = new Vector3(x, 1.65f, z);
-                go.GetComponent<Renderer>().sharedMaterial = matHigh;
-            }
-            else
-            {
-                // 矮栏：地面方块，高约 0.85m，跳跃可越过
-                go.transform.localScale = new Vector3(laneWidth * 0.85f, 0.85f, 0.5f);
-                go.transform.localPosition = new Vector3(x, 0.43f, z);
-                go.GetComponent<Renderer>().sharedMaterial = matLow;
+                variants[v].SetActive(v == chosen);
             }
         }
 
