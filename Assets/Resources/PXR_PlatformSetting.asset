@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   entitlementCheckSimulation: 0
   startTimeEntitlementCheck: 0
-  appID: 
+  appID: 11fbe1bcba7b82abed10c1cc179115ee
   useHighlight: 1
   deviceSN: []
