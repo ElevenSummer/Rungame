@@ -25,7 +25,6 @@ namespace CoinRushVR
         private PlayerController player;
         private System.Random rng;
         private float farthestZ;
-        private int seedCounter;
 
         private void Start()
         {

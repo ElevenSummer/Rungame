@@ -29,13 +29,6 @@ namespace CoinRushVR
         public float wanderSpeed = 1.2f;   // 往返角速度
         public float baseLocalZ;           // 由 TrackSegment 布置时写入
 
-        private float phase;
-
-        private void OnEnable()
-        {
-            phase = 0f; // 固定相位，保证对象池复用后位置可预测
-        }
-
         private void Update()
         {
             if (kind != ObstacleKind.Move || !wander) return;
@@ -55,6 +48,7 @@ namespace CoinRushVR
                 case ObstacleKind.Low:  safe = player.State == PlayerState.Jump;  break;
                 case ObstacleKind.High: safe = player.State == PlayerState.Slide; break;
                 default:                safe = false; // 行走师生只能靠变道躲避
+                    break; // CS8070：switch 末尾标签必须有显式跳出
             }
 
             if (!safe) GameFlow.Instance?.HitObstacle();
