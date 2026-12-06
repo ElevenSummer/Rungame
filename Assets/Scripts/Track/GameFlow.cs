@@ -68,7 +68,7 @@ namespace CoinRushVR
             GUIStyle style = new GUIStyle(GUI.skin.label) { fontSize = 22 };
             style.normal.textColor = Color.white;
 
-            GUI.Label(new Rect(20, 20, 420, 40), "距离(成绩): " + FinalDistanceMeters + " m", style);
+            GUI.Label(new Rect(20, 20, 460, 40), "燕子快跑 · 成绩(距离): " + FinalDistanceMeters + " m", style);
             GUI.Label(new Rect(20, 52, 420, 40), "金币: " + Coins, style);
 
             if (!IsRunning)
@@ -78,8 +78,10 @@ namespace CoinRushVR
             }
             else
             {
-                GUI.Label(new Rect(20, Screen.height - 42, 700, 40),
-                    "A/D 变道 · W/空格 跳 · S/Ctrl 滑铲 · Esc 暂停 · R 重开", style);
+                GUI.Label(new Rect(20, Screen.height - 62, 780, 40),
+                    "A/D 变道 · W/空格 跳(校园物品) · S/Ctrl 滑铲(校门横幅) · 行走师生靠变道躲 · R 重开", style);
+                GUI.Label(new Rect(20, Screen.height - 34, 500, 40),
+                    "浙大宁波理工学院 · 燕子快跑（灰盒演示）", style);
             }
         }
 

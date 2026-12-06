@@ -21,7 +21,7 @@ namespace CoinRushVR
 
         private readonly List<Coin> coins = new List<Coin>();
         private readonly List<Obstacle> obstacles = new List<Obstacle>();
-        // 每个障碍槽对应的 6 种主题造型（索引 0-2 为 Low，3-5 为 High）
+        // 每个障碍槽对应的 9 种校园主题造型：0-2 Low 校园物品，3-5 High 校门设施，6-8 Move 行走师生
         private readonly List<GameObject[]> obstacleVariants = new List<GameObject[]>();
 
         // 材质缓存（共享，避免每段新建材质）
@@ -41,8 +41,8 @@ namespace CoinRushVR
         private static void EnsureMaterials()
         {
             if (matGround != null) return;
-            matGround = NewMat(new Color(0.62f, 0.74f, 0.88f)); // 云端浅蓝地面
-            matLaneLine = NewMat(new Color(1f, 0.97f, 0.86f));  // 暖白车道线
+            matGround = NewMat(new Color(0.78f, 0.80f, 0.82f)); // 校园柏油路面（灰）
+            matLaneLine = NewMat(new Color(0.98f, 0.94f, 0.70f)); // 校园跑道黄线
             matCoin = NewMat(new Color(1f, 0.82f, 0.18f));
         }
 
@@ -109,14 +109,17 @@ namespace CoinRushVR
                 Obstacle obs = go.AddComponent<Obstacle>();
                 obstacles.Add(obs);
 
-                // 预建 6 种「云端跑道」主题造型，全部默认隐藏
-                GameObject[] variants = new GameObject[6];
-                variants[0] = ObstacleVisuals.MakeCloudPuff(go.transform);
-                variants[1] = ObstacleVisuals.MakeStoneBlock(go.transform);
-                variants[2] = ObstacleVisuals.MakeCrystalCluster(go.transform);
-                variants[3] = ObstacleVisuals.MakeCloudGate(go.transform);
-                variants[4] = ObstacleVisuals.MakeFloatingSlab(go.transform);
-                variants[5] = ObstacleVisuals.MakeCloudBand(go.transform);
+                // 预建 9 种「浙大宁理校园」主题造型，全部默认隐藏（对象池复用，不新建）
+                GameObject[] variants = new GameObject[9];
+                variants[0] = ObstacleVisuals.MakeParcelStack(go.transform);
+                variants[1] = ObstacleVisuals.MakeTrafficCones(go.transform);
+                variants[2] = ObstacleVisuals.MakeBicycle(go.transform);
+                variants[3] = ObstacleVisuals.MakeMottoBanner(go.transform);
+                variants[4] = ObstacleVisuals.MakeLibraryArch(go.transform);
+                variants[5] = ObstacleVisuals.MakeDryingRack(go.transform);
+                variants[6] = ObstacleVisuals.MakeStudentWalker(go.transform);
+                variants[7] = ObstacleVisuals.MakeTeacherWalker(go.transform);
+                variants[8] = ObstacleVisuals.MakeBikeRider(go.transform);
                 for (int v = 0; v < variants.Length; v++) variants[v].SetActive(false);
                 obstacleVariants.Add(variants);
 
@@ -187,20 +190,54 @@ namespace CoinRushVR
             GameObject go = obs.gameObject;
             go.SetActive(true);
 
-            bool high = rng.NextDouble() < 0.5;
-            obs.kind = high ? ObstacleKind.High : ObstacleKind.Low;
             float x = (lane - 1) * laneWidth;
             go.transform.localPosition = new Vector3(x, 0f, z);
             go.transform.localScale = Vector3.one; // 造型自带尺寸，槽根节点保持原尺度
 
-            // 碰撞盒与判定口径严格分离于造型：Low 占 y 0~0.9，High 占 y 1.25~2.15
+            // 三选一：Low 校园物品(需跳) / High 校门设施(需滑) / Move 行走师生(需变道)
+            // 行走师生随难度提升出现概率略增，但始终只占一条车道、保留无伤通路
+            double roll = rng.NextDouble();
+            double moveChance = 0.18 + 0.12 * (rng.NextDouble()); // 18%~30%
+            ObstacleKind kind;
+            int variantBase;
+            if (roll < moveChance)
+            {
+                kind = ObstacleKind.Move;
+                variantBase = 6;
+            }
+            else if (roll < moveChance + 0.35)
+            {
+                kind = ObstacleKind.High;
+                variantBase = 3;
+            }
+            else
+            {
+                kind = ObstacleKind.Low;
+                variantBase = 0;
+            }
+
+            obs.kind = kind;
             BoxCollider col = go.GetComponent<BoxCollider>();
-            col.size = new Vector3(laneWidth * 0.85f, 0.9f, 0.5f);
-            col.center = high ? new Vector3(0f, 1.7f, 0f) : new Vector3(0f, 0.45f, 0f);
+
+            if (kind == ObstacleKind.Move)
+            {
+                // 行走师生：碰撞盒占满 y 0~2，跳/滑都躲不掉，只能变道
+                col.size = new Vector3(laneWidth * 0.85f, 2f, 0.5f);
+                col.center = new Vector3(0f, 1f, 0f);
+                obs.wander = true;
+                obs.baseLocalZ = z;
+                obs.wanderSpeed = 0.9f + (float)rng.NextDouble() * 0.6f;
+            }
+            else
+            {
+                // 碰撞盒与判定口径严格分离于造型：Low 占 y 0~0.9，High 占 y 1.25~2.15
+                col.size = new Vector3(laneWidth * 0.85f, 0.9f, 0.5f);
+                col.center = kind == ObstacleKind.High ? new Vector3(0f, 1.7f, 0f) : new Vector3(0f, 0.45f, 0f);
+                obs.wander = false;
+            }
 
             // 从该类型的 3 种造型里随机显示一种，其余隐藏（对象池复用，不新建）
             GameObject[] variants = obstacleVariants[slot];
-            int variantBase = high ? 3 : 0;
             int chosen = variantBase + rng.Next(0, ObstacleVisuals.LowVariants);
             for (int v = 0; v < variants.Length; v++)
             {
