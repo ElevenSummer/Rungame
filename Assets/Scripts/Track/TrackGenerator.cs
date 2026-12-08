@@ -21,6 +21,10 @@ namespace CoinRushVR
         public float warmupDistance = 30f;       // 起跑热身距离，期间无障碍
         public float fullDifficultyDistance = 300f; // 达到最高难度的距离
 
+        [Header("随机种子")]
+        public bool randomSeedEachRun = true;    // 每次重开换一套障碍/金币布局
+        public int fixedSeed = 20261201;         // 关闭随机时使用的固定种子
+
         private readonly List<TrackSegment> segments = new List<TrackSegment>();
         private PlayerController player;
         private System.Random rng;
@@ -28,7 +32,11 @@ namespace CoinRushVR
 
         private void Start()
         {
-            rng = new System.Random(20261201); // 固定种子：演示可复现
+            // 默认每局随机种子，保证每次重开障碍与金币位置都不同；
+            // 需要答辩/录屏复现时把 randomSeedEachRun 关掉即可用 fixedSeed。
+            int seed = randomSeedEachRun ? Guid.NewGuid().GetHashCode() : fixedSeed;
+            rng = new System.Random(seed);
+            Debug.Log("[TrackGenerator] 本局随机种子: " + seed);
             player = FindFirstObjectByType<PlayerController>();
 
             for (int i = 0; i < poolSize; i++)
@@ -51,6 +59,22 @@ namespace CoinRushVR
             seg.Build(farthestZ, difficulty, rng);
             segments.Add(seg);
             farthestZ += segmentLength;
+        }
+
+        /// <summary>开新局时把赛道段全部搬回起点并重新随机布置（配合玩家复位，不重载场景）。</summary>
+        public void ResetForNewRun()
+        {
+            if (player == null) player = FindFirstObjectByType<PlayerController>();
+            int seed = randomSeedEachRun ? Guid.NewGuid().GetHashCode() : fixedSeed;
+            rng = new System.Random(seed);
+            farthestZ = 0f;
+            for (int i = 0; i < segments.Count; i++)
+            {
+                float difficulty = DifficultyAt(farthestZ);
+                segments[i].Build(farthestZ, difficulty, rng);
+                farthestZ += segmentLength;
+            }
+            Debug.Log("[TrackGenerator] 新局随机种子: " + seed);
         }
 
         private void Update()

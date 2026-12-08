@@ -1,7 +1,7 @@
 {
   "dependencies": {
     "com.coplaydev.unity-mcp": {
-      "version": "file:D:/download/unity-mcp-beta/unity-mcp-beta/MCPForUnity",
+      "version": "file:D:/本科1/元宇宙/unity-mcp-beta/unity-mcp-beta/MCPForUnity",
       "depth": 0,
       "source": "local",
       "dependencies": {
@@ -107,7 +107,7 @@
       "url": "https://packages.unity.cn"
     },
     "com.unity.pico.livepreview": {
-      "version": "file:D:/download/Unity Live Preview Plugin-1.0.5-20250211",
+      "version": "file:D:/本科1/元宇宙/Unity Live Preview Plugin-1.0.5-20250211",
       "depth": 0,
       "source": "local",
       "dependencies": {
@@ -231,7 +231,7 @@
       "url": "https://packages.unity.cn"
     },
     "com.unity.xr.picoxr": {
-      "version": "file:D:/download/PICO-Unity-Integration-SDK-release_2.5.0/PICO-Unity-Integration-SDK-release_2.5.0",
+      "version": "file:D:/本科1/元宇宙/PICO-Unity-Integration-SDK-release_2.5.0/PICO-Unity-Integration-SDK-release_2.5.0",
       "depth": 0,
       "source": "local",
       "dependencies": {

@@ -5,9 +5,10 @@ using UnityEngine.SceneManagement;
 namespace CoinRushVR
 {
     /// <summary>
-    /// 本局流程与成绩：统计距离（成绩口径 = 跑动米数，向下取整）、金币数量，
+    /// 本局流程与成绩：统计距离（成绩口径 = 跑动米数，向下取整）、金币数量与用时，
     /// 处理撞障碍结算与重开。金币仅用于展示，不计入成绩。
-    /// 排行榜上传由后端部分（成员 C）在结算时调用本类的 FinalDistanceMeters。
+    /// 结算或重开时把成绩提交给本地排行榜（LeaderboardStore），
+    /// 刷新最高米数时同时记录破纪录时间。
     /// </summary>
     public class GameFlow : MonoBehaviour
     {
@@ -16,6 +17,9 @@ namespace CoinRushVR
         public bool IsRunning { get; private set; }
         public int Coins { get; private set; }
         public float DistanceMeters { get; private set; }
+
+        /// <summary>本局已跑时间（秒），结算时随米数一起计入排行榜。</summary>
+        public float RunTimeSeconds { get; private set; }
 
         /// <summary>成绩口径：本局跑动距离，向下取整的米数。</summary>
         public int FinalDistanceMeters => Mathf.FloorToInt(DistanceMeters);
@@ -38,57 +42,66 @@ namespace CoinRushVR
         private void Start()
         {
             player = FindFirstObjectByType<PlayerController>();
+            // 登录成功后先进「开始游戏」页，玩家点击才开始本局
+            AuthState.RunStartRequested += HandleStartRun;
+        }
+
+        private void OnDestroy()
+        {
+            AuthState.RunStartRequested -= HandleStartRun;
+        }
+
+        private void HandleStartRun()
+        {
+            if (!AuthState.IsLoggedIn) return;
             BeginRun();
         }
 
         private void Update()
         {
-            if (IsRunning && player != null)
+            if (IsRunning)
             {
-                DistanceMeters = Mathf.Max(DistanceMeters, player.DistanceMeters);
+                RunTimeSeconds += Time.deltaTime;
+                if (player != null)
+                {
+                    DistanceMeters = Mathf.Max(DistanceMeters, player.DistanceMeters);
+                }
             }
 
             // 灰盒阶段用 R 键快速重开，验证用；真机阶段由 UI 按钮调用 Restart()
-            if (Input.GetKeyDown(KeyCode.R))
+            if (AuthState.IsLoggedIn && Input.GetKeyDown(KeyCode.R))
             {
                 Restart();
             }
         }
 
         /// <summary>
-        /// 灰盒调试 HUD：直接把成绩（米）画在屏幕上，方便 PC 键盘验证。
-        /// 正式 UI（成员 B 负责）完成后可把 showDebugHud 设为 false。
+        /// 灰盒调试 HUD：金币/结算提示等辅助信息。跑动米数已由 DistanceHud 固定在左上角，
+        /// 这里不再重复绘制；正式 UI 完成后可把 showDebugHud 设为 false。
         /// </summary>
         public bool showDebugHud = true;
 
         private void OnGUI()
         {
-            if (!showDebugHud) return;
+            // 死亡后由排行榜结算页接管展示，这里不再画调试文字，避免盖在 UI 上
+            if (!showDebugHud || !AuthState.IsLoggedIn || !IsRunning) return;
 
             GUIStyle style = new GUIStyle(GUI.skin.label) { fontSize = 22 };
             style.normal.textColor = Color.white;
 
-            GUI.Label(new Rect(20, 20, 460, 40), "燕子快跑 · 成绩(距离): " + FinalDistanceMeters + " m", style);
-            GUI.Label(new Rect(20, 52, 420, 40), "金币: " + Coins, style);
-
-            if (!IsRunning)
-            {
-                GUI.Label(new Rect(20, 110, 600, 40), "本局结束 — 成绩 " + FinalDistanceMeters + " m", style);
-                GUI.Label(new Rect(20, 142, 600, 40), "按 R 重新开始", style);
-            }
-            else
-            {
-                GUI.Label(new Rect(20, Screen.height - 62, 780, 40),
-                    "A/D 变道 · W/空格 跳(校园物品) · S/Ctrl 滑铲(校门横幅) · 行走师生靠变道躲 · R 重开", style);
-                GUI.Label(new Rect(20, Screen.height - 34, 500, 40),
-                    "浙大宁波理工学院 · 燕子快跑（灰盒演示）", style);
-            }
+            // 左上角留给 DistanceHud，其余调试信息顺延，避免遮挡。
+            GUI.Label(new Rect(20, 116, 420, 40), "金币: " + Coins, style);
         }
 
         public void BeginRun()
         {
             Coins = 0;
             DistanceMeters = 0f;
+            RunTimeSeconds = 0f;
+            // 复位角色与赛道，支持死亡后不重载场景直接开新局
+            if (player != null) player.ResetForNewRun();
+            TrackGenerator generator = FindFirstObjectByType<TrackGenerator>();
+            if (generator != null) generator.ResetForNewRun();
             IsRunning = true;
             OnCoinChanged?.Invoke(0);
         }
@@ -106,14 +119,28 @@ namespace CoinRushVR
             if (!IsRunning) return;
             IsRunning = false;
             if (player != null) player.Hit();
+            SubmitScoreToLeaderboard();
             OnRunEnded?.Invoke();
-            Debug.Log("[GameFlow] 本局结束，成绩(米)=" + FinalDistanceMeters + "，金币=" + Coins);
+            Debug.Log("[GameFlow] 本局结束，成绩(米)=" + FinalDistanceMeters + "，用时=" +
+                      RunTimeSeconds.ToString("F1") + "s，金币=" + Coins);
         }
 
         /// <summary>重开一局：重载当前场景。灰盒阶段够用，后续可改为原地复位。</summary>
         public void Restart()
         {
+            // 主动重开也保留当前成绩，避免跑了很远却没撞障碍时丢失记录
+            SubmitScoreToLeaderboard();
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
+
+        /// <summary>把当前成绩计入排行榜：每个学号只保留最高米数。</summary>
+        private void SubmitScoreToLeaderboard()
+        {
+            string sid = AuthState.CurrentStudentId;
+            if (string.IsNullOrEmpty(sid)) return;
+            LeaderboardStore.Submit(sid, FinalDistanceMeters, RunTimeSeconds);
+            Debug.Log("[GameFlow] 成绩已计入排行榜: " + sid + " / " + FinalDistanceMeters + " m / " +
+                      RunTimeSeconds.ToString("F1") + " s");
         }
     }
 }

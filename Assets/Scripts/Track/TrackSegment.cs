@@ -21,7 +21,7 @@ namespace CoinRushVR
 
         private readonly List<Coin> coins = new List<Coin>();
         private readonly List<Obstacle> obstacles = new List<Obstacle>();
-        // 每个障碍槽对应的 9 种校园主题造型：0-2 Low 校园物品，3-5 High 校门设施，6-8 Move 行走师生
+        // 每个障碍槽对应的 18 种校园主题造型：Low/High/Move 各 6 种，按顺序排布
         private readonly List<GameObject[]> obstacleVariants = new List<GameObject[]>();
 
         // 材质缓存（共享，避免每段新建材质）
@@ -109,17 +109,34 @@ namespace CoinRushVR
                 Obstacle obs = go.AddComponent<Obstacle>();
                 obstacles.Add(obs);
 
-                // 预建 9 种「浙大宁理校园」主题造型，全部默认隐藏（对象池复用，不新建）
-                GameObject[] variants = new GameObject[9];
+                // 预建 18 种「浙大宁理校园」主题造型，全部默认隐藏（对象池复用，不新建）
+                int variantCount = ObstacleVisuals.LowVariants + ObstacleVisuals.HighVariants + ObstacleVisuals.MoveVariants;
+                GameObject[] variants = new GameObject[variantCount];
+
+                // Low 0-5：矮栏，需跳跃
                 variants[0] = ObstacleVisuals.MakeParcelStack(go.transform);
                 variants[1] = ObstacleVisuals.MakeTrafficCones(go.transform);
                 variants[2] = ObstacleVisuals.MakeBicycle(go.transform);
-                variants[3] = ObstacleVisuals.MakeMottoBanner(go.transform);
-                variants[4] = ObstacleVisuals.MakeLibraryArch(go.transform);
-                variants[5] = ObstacleVisuals.MakeDryingRack(go.transform);
-                variants[6] = ObstacleVisuals.MakeStudentWalker(go.transform);
-                variants[7] = ObstacleVisuals.MakeTeacherWalker(go.transform);
-                variants[8] = ObstacleVisuals.MakeBikeRider(go.transform);
+                variants[3] = ObstacleVisuals.MakeBookCart(go.transform);
+                variants[4] = ObstacleVisuals.MakeLuggageStack(go.transform);
+                variants[5] = ObstacleVisuals.MakePlanter(go.transform);
+
+                // High 6-11：高栏，需滑铲
+                variants[6] = ObstacleVisuals.MakeMottoBanner(go.transform);
+                variants[7] = ObstacleVisuals.MakeLibraryArch(go.transform);
+                variants[8] = ObstacleVisuals.MakeDryingRack(go.transform);
+                variants[9] = ObstacleVisuals.MakeBadmintonNet(go.transform);
+                variants[10] = ObstacleVisuals.MakeLibraryGate(go.transform);
+                variants[11] = ObstacleVisuals.MakeDormBarrier(go.transform);
+
+                // Move 12-17：需变道
+                variants[12] = ObstacleVisuals.MakeStudentWalker(go.transform);
+                variants[13] = ObstacleVisuals.MakeTeacherWalker(go.transform);
+                variants[14] = ObstacleVisuals.MakeBikeRider(go.transform);
+                variants[15] = ObstacleVisuals.MakeBookWorm(go.transform);
+                variants[16] = ObstacleVisuals.MakeDormStaff(go.transform);
+                variants[17] = ObstacleVisuals.MakeDeliveryTricycle(go.transform);
+
                 for (int v = 0; v < variants.Length; v++) variants[v].SetActive(false);
                 obstacleVariants.Add(variants);
 
@@ -200,20 +217,24 @@ namespace CoinRushVR
             double moveChance = 0.18 + 0.12 * (rng.NextDouble()); // 18%~30%
             ObstacleKind kind;
             int variantBase;
+            int variantCount;
             if (roll < moveChance)
             {
                 kind = ObstacleKind.Move;
-                variantBase = 6;
+                variantBase = ObstacleVisuals.LowVariants + ObstacleVisuals.HighVariants;
+                variantCount = ObstacleVisuals.MoveVariants;
             }
             else if (roll < moveChance + 0.35)
             {
                 kind = ObstacleKind.High;
-                variantBase = 3;
+                variantBase = ObstacleVisuals.LowVariants;
+                variantCount = ObstacleVisuals.HighVariants;
             }
             else
             {
                 kind = ObstacleKind.Low;
                 variantBase = 0;
+                variantCount = ObstacleVisuals.LowVariants;
             }
 
             obs.kind = kind;
@@ -236,9 +257,9 @@ namespace CoinRushVR
                 obs.wander = false;
             }
 
-            // 从该类型的 3 种造型里随机显示一种，其余隐藏（对象池复用，不新建）
+            // 从该类型的 6 种造型里随机显示一种，其余隐藏（对象池复用，不新建）
             GameObject[] variants = obstacleVariants[slot];
-            int chosen = variantBase + rng.Next(0, ObstacleVisuals.LowVariants);
+            int chosen = variantBase + rng.Next(0, variantCount);
             for (int v = 0; v < variants.Length; v++)
             {
                 variants[v].SetActive(v == chosen);

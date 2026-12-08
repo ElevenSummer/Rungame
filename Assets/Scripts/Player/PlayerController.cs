@@ -64,6 +64,8 @@ namespace CoinRushVR
 
         private void Update()
         {
+            // 登录成功前角色不前进（GameFlow 在登录回调里才 BeginRun）
+            if (GameFlow.Instance == null || !GameFlow.Instance.IsRunning) return;
             if (state == PlayerState.Hit) return;
 
             if (state == PlayerState.Slide)
@@ -98,12 +100,14 @@ namespace CoinRushVR
 
         private void HandleMoveLane(int dir)
         {
+            if (GameFlow.Instance == null || !GameFlow.Instance.IsRunning) return;
             if (state == PlayerState.Hit) return;
             laneIndex = Mathf.Clamp(laneIndex + dir, 0, 2);
         }
 
         private void HandleJump()
         {
+            if (GameFlow.Instance == null || !GameFlow.Instance.IsRunning) return;
             if (state == PlayerState.Hit) return;
             if (state == PlayerState.Slide) EndSlide();
             if (controller.isGrounded)
@@ -115,6 +119,7 @@ namespace CoinRushVR
 
         private void HandleSlide()
         {
+            if (GameFlow.Instance == null || !GameFlow.Instance.IsRunning) return;
             if (state == PlayerState.Hit || state == PlayerState.Jump) return;
             if (!controller.isGrounded) return;
             state = PlayerState.Slide;
@@ -134,6 +139,20 @@ namespace CoinRushVR
         public void Hit()
         {
             if (state != PlayerState.Hit) state = PlayerState.Hit;
+        }
+
+        /// <summary>开新局时复位角色：位置、车道、状态、碰撞体高度全部还原。</summary>
+        public void ResetForNewRun()
+        {
+            controller.enabled = false;
+            transform.position = new Vector3(0f, transform.position.y, 0f);
+            controller.enabled = true;
+            laneIndex = 1;
+            state = PlayerState.Run;
+            verticalVelocity = 0f;
+            slideTimer = 0f;
+            xVelocity = 0f;
+            EndSlide(); // 若上一局停在滑铲，恢复站立碰撞体
         }
     }
 }
