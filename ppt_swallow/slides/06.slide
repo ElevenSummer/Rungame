@@ -1,0 +1,50 @@
+<Slide style={{ width: '1280px', height: '720px', padding: '60px', background: '#FCFBF7', position: 'relative' }}>
+  <Box style={{ position: 'relative' }}>
+    <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#2C3E50' }}>做什么：一条 30 秒就能上手的跑酷循环</Text>
+    <Box style={{ height: 2, background: '#1B4F8C', marginTop: 12 }} />
+  </Box>
+  {/* 流程链：4 节点，节点间用 flex 窄列放箭头 */}
+  <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 36, height: 350 }}>
+    {[
+      { no: '01', t: '登录', a: '用学号注册/登录', s: '校验并进入大厅', c: '#1B4F8C' },
+      { no: '02', t: '跑酷', a: '变道 / 跳 / 滑 / 躲师生', s: '拾取金币、累计距离', c: '#2E6BB0' },
+      { no: '03', t: '结算', a: '到达终点或撞击', s: '距离（米）向下取整', c: '#C9A227' },
+      { no: '04', t: '排行榜', a: '查看自己的名次', s: '按最佳距离降序', c: '#B4543A' },
+    ].map((n, i) => (
+      <Box key={i} style={{ flex: 1, flexDirection: 'row', alignItems: 'center' }}>
+        <Box style={{ flex: 1, height: 350, background: '#FFFFFF', border: '1px solid #D7DFEA', borderRadius: 12, padding: 16, justifyContent: 'space-between' }}>
+          <Box>
+            <Box style={{ width: 48, height: 48, borderRadius: 24, background: n.c, justifyContent: 'center', alignItems: 'center' }}>
+              <Text style={{ fontSize: 20, color: '#FFFFFF', fontWeight: 'bold' }}>{n.no}</Text>
+            </Box>
+            <Text style={{ fontSize: 24, color: '#2C3E50', fontWeight: 'bold', marginTop: 14 }}>{n.t}</Text>
+            <Box style={{ height: 2, width: 40, background: n.c, marginTop: 10 }} />
+          </Box>
+          <Box style={{ gap: 10, marginBottom: 6 }}>
+            <Box>
+              <Text style={{ fontSize: 13, color: '#8A97A8' }}>玩家动作</Text>
+              <Text style={{ fontSize: 16, color: '#2C3E50', marginTop: 3, lineHeight: 1.35 }}>{n.a}</Text>
+            </Box>
+            <Box>
+              <Text style={{ fontSize: 13, color: '#8A97A8' }}>系统响应</Text>
+              <Text style={{ fontSize: 16, color: n.c, marginTop: 3, lineHeight: 1.35, fontWeight: 'bold' }}>{n.s}</Text>
+            </Box>
+          </Box>
+        </Box>
+        {i < 3 && (
+          <Box style={{ width: 26, justifyContent: 'center', alignItems: 'center' }}>
+            <FAIcon name='arrow-right' style={{ fill: '#AAB6C6', width: 20, height: 20 }} />
+          </Box>
+        )}
+      </Box>
+    ))}
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 62, padding: '14px 24px', background: '#F5EFD9', borderRadius: 10, border: '1px solid #C9A227' }}>
+    <Text style={{ fontSize: 20, color: '#7A5E14', fontWeight: 'bold' }}>结论：规则直观、无需教学，学号登录后即可完成一局并参与排名</Text>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, bottom: 22 }}><Text style={{ fontSize: 14, color: '#6B7C93' }}>燕子快跑 · 课程项目开题答辩</Text></Box>
+  <Text style={{ position: 'absolute', right: 60, bottom: 22, fontSize: 14, color: '#6B7C93' }}>06</Text>
+  <Box style={{ position: 'absolute', top: 24, right: 60, width: 40, height: 40, borderRadius: 10, background: '#EEF3F9', justifyContent: 'center', alignItems: 'center' }}>
+    <FAIcon name='crow' style={{ fill: '#1B4F8C', width: 24, height: 24 }} />
+  </Box>
+</Slide>

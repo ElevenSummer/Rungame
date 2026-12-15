@@ -28,6 +28,7 @@ namespace CoinRushVR
         private static Material matGround;
         private static Material matLaneLine;
         private static Material matCoin;
+        private static Material matCoinGlow; // 特殊金币：放大发光的金色自发光材质
 
         /// <summary>创建段内的固定几何体与槽位，只在段首次创建时调用一次。</summary>
         public void Init()
@@ -44,6 +45,11 @@ namespace CoinRushVR
             matGround = NewMat(new Color(0.78f, 0.80f, 0.82f)); // 校园柏油路面（灰）
             matLaneLine = NewMat(new Color(0.98f, 0.94f, 0.70f)); // 校园跑道黄线
             matCoin = NewMat(new Color(1f, 0.82f, 0.18f));
+
+            // 特殊金币材质：HDR 自发光金色，配合 URP Bloom 会有明显光晕
+            matCoinGlow = NewMat(new Color(1f, 0.95f, 0.55f));
+            matCoinGlow.EnableKeyword("_EMISSION");
+            matCoinGlow.SetColor("_EmissionColor", new Color(1f, 0.72f, 0.12f) * 2.4f);
         }
 
         private static Material NewMat(Color color)
@@ -158,17 +164,21 @@ namespace CoinRushVR
             int coinIdx = 0;
             int obsIdx = 0;
 
+            // 每段随机挑一枚金币作为「大金币」：放大 + 发光 + 计 5 个，其余仍是普通金币（计 1 个）
+            int specialCoinIndex = rng.Next(0, rows);
+
             for (int row = 0; row < rows; row++)
             {
                 float z = rowSpacing * (row + 0.5f);
                 int safeLane; // 该行保证无障碍的车道
+                bool special = (coinIdx == specialCoinIndex); // 本行金币是否为特殊大金币
 
                 // 第 0 行永远是纯金币热身行
                 bool placeObstacle = row > 0 && rng.NextDouble() < (0.35 + difficulty * 0.55);
                 if (!placeObstacle)
                 {
                     safeLane = rng.Next(0, LaneCount);
-                    PlaceCoinLine(coinIdx++, safeLane, z);
+                    PlaceCoinLine(coinIdx++, safeLane, z, special);
                     continue;
                 }
 
@@ -187,17 +197,19 @@ namespace CoinRushVR
                 safeLane = blocked == 1
                     ? (firstBlocked + 1 + rng.Next(0, LaneCount - 1)) % LaneCount
                     : 3 - firstBlocked - secondBlocked; // 三条车道之和为 3，剩下的即安全车道
-                PlaceCoinLine(coinIdx++, safeLane, z);
+                PlaceCoinLine(coinIdx++, safeLane, z, special);
             }
         }
 
-        private void PlaceCoinLine(int slot, int lane, float z)
+        private void PlaceCoinLine(int slot, int lane, float z, bool special)
         {
             if (slot >= coins.Count) return;
-            GameObject go = coins[slot].gameObject;
+            Coin coin = coins[slot];
+            GameObject go = coin.gameObject;
             go.SetActive(true);
             float x = (lane - 1) * laneWidth;
             go.transform.localPosition = new Vector3(x, 1.1f, z);
+            coin.Configure(special, matCoin, matCoinGlow);
         }
 
         private void PlaceObstacle(int slot, int lane, float z, ref System.Random rng)
@@ -266,10 +278,14 @@ namespace CoinRushVR
             }
         }
 
-        /// <summary>回收段：隐藏所有金币与障碍，等待下一次 Build 复用。</summary>
+        /// <summary>回收段：隐藏所有金币与障碍，并把金币复位成普通状态，等待下一次 Build 复用。</summary>
         public void Reset()
         {
-            for (int i = 0; i < coins.Count; i++) coins[i].gameObject.SetActive(false);
+            for (int i = 0; i < coins.Count; i++)
+            {
+                coins[i].gameObject.SetActive(false);
+                coins[i].Configure(false, matCoin, matCoinGlow); // 复位成普通金币，避免残留发光/大尺寸
+            }
             for (int i = 0; i < obstacles.Count; i++) obstacles[i].gameObject.SetActive(false);
         }
     }

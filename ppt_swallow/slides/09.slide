@@ -1,0 +1,35 @@
+<Slide style={{ width: '1280px', height: '720px', padding: '60px', background: '#FCFBF7', position: 'relative' }}>
+  <Box style={{ position: 'relative' }}>
+    <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#2C3E50' }}>打算怎么做：三个关键难点都有验证办法</Text>
+    <Box style={{ height: 2, background: '#1B4F8C', marginTop: 12 }} />
+  </Box>
+  <Box style={{ gap: 16, marginTop: 28 }}>
+    {[
+      { no: '01', t: 'VR 晕动控制', p: '第三人称视角下镜头随移动易眩晕', m: '匀速前进 + 固定第三人称相机（x/y 不跟随）+ 舒适模式，真机实测调节', c: '#1B4F8C' },
+      { no: '02', t: '行走师生误判', p: '移动障碍与跳跃/滑铲状态易冲突', m: '每时刻最多占一条车道 + 碰撞盒与视觉分离 + 无伤通路校验，只能变道躲避', c: '#C9A227' },
+      { no: '03', t: '成绩可靠性', p: '距离成绩易被重复提交或篡改', m: 'client_run_id 幂等去重 + 签名校验，服务端做距离-时间一致性检查', c: '#B4543A' },
+    ].map((n, i) => (
+      <Box key={i} style={{ flexDirection: 'row', alignItems: 'stretch', border: '1px solid #D7DFEA', borderRadius: 12, overflow: 'hidden' }}>
+        <Box style={{ width: 180, background: n.c, padding: 18, justifyContent: 'center', alignItems: 'center' }}>
+          <Text style={{ fontSize: 15, color: '#FFFFFF', opacity: 0.85 }}>难点 {n.no}</Text>
+          <Text style={{ fontSize: 21, color: '#FFFFFF', fontWeight: 'bold', marginTop: 4, textAlign: 'center' }}>{n.t}</Text>
+        </Box>
+        <Box style={{ flex: 1, padding: '14px 20px', background: '#FFFFFF', gap: 10 }}>
+          <Box style={{ flexDirection: 'row', gap: 10 }}>
+            <Text style={{ fontSize: 16, color: '#B4543A', fontWeight: 'bold', width: 60 }}>问题</Text>
+            <Text style={{ fontSize: 17, color: '#5A6B80', flex: 1 }}>{n.p}</Text>
+          </Box>
+          <Box style={{ flexDirection: 'row', gap: 10, paddingTop: 8, borderTop: '1px dashed #E3E9F1' }}>
+            <Text style={{ fontSize: 16, color: '#1B4F8C', fontWeight: 'bold', width: 60 }}>办法</Text>
+            <Text style={{ fontSize: 17, color: '#2C3E50', flex: 1, lineHeight: 1.45 }}>{n.m}</Text>
+          </Box>
+        </Box>
+      </Box>
+    ))}
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, bottom: 22 }}><Text style={{ fontSize: 14, color: '#6B7C93' }}>燕子快跑 · 课程项目开题答辩</Text></Box>
+  <Text style={{ position: 'absolute', right: 60, bottom: 22, fontSize: 14, color: '#6B7C93' }}>09</Text>
+  <Box style={{ position: 'absolute', top: 24, right: 60, width: 40, height: 40, borderRadius: 10, background: '#EEF3F9', justifyContent: 'center', alignItems: 'center' }}>
+    <FAIcon name='crow' style={{ fill: '#1B4F8C', width: 24, height: 24 }} />
+  </Box>
+</Slide>

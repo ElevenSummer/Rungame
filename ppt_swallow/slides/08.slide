@@ -1,0 +1,32 @@
+<Slide style={{ width: '1280px', height: '720px', padding: '60px', background: '#FCFBF7', position: 'relative' }}>
+  <Box style={{ position: 'relative' }}>
+    <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#2C3E50' }}>打算怎么做：成熟稳定的技术选型</Text>
+    <Box style={{ height: 2, background: '#1B4F8C', marginTop: 12 }} />
+  </Box>
+  <Box style={{ flexDirection: 'row', gap: 26, marginTop: 24, height: 470 }}>
+    {/* 左：技术概念图 */}
+    <Box style={{ width: 430, height: 470, borderRadius: 12, overflow: 'hidden', border: '2px solid #C9A227' }}>
+      <Image src="assets/tech_stack.png" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+    </Box>
+    {/* 右：三组选型理由 */}
+    <Box style={{ flex: 1, gap: 14 }}>
+      <Box style={{ padding: 14, background: '#EEF3F9', borderRadius: 10, borderLeft: '5px solid #1B4F8C' }}>
+        <Text style={{ fontSize: 21, color: '#1B4F8C', fontWeight: 'bold' }}>客户端：Unity 2022.3 LTS + PICO SDK 2.5.0</Text>
+        <Text style={{ fontSize: 17, color: '#5A6B80', marginTop: 6, lineHeight: 1.45 }}>LTS 版本生态成熟、资料充足；PICO SDK 2.5.0 直接适配 PICO 4，接入 OpenXR 标准，手柄输入与渲染管线稳定。</Text>
+      </Box>
+      <Box style={{ padding: 14, background: '#EEF3F9', borderRadius: 10, borderLeft: '5px solid #C9A227' }}>
+        <Text style={{ fontSize: 21, color: '#8A6D1F', fontWeight: 'bold' }}>后端：Node.js + NestJS / MySQL / Redis</Text>
+        <Text style={{ fontSize: 17, color: '#5A6B80', marginTop: 6, lineHeight: 1.45 }}>NestJS 模块化、迭代快，适合课程周期；MySQL 存用户与成绩，Redis Sorted Set 实现按最佳距离的实时排行榜。</Text>
+      </Box>
+      <Box style={{ padding: 14, background: '#EEF3F9', borderRadius: 10, borderLeft: '5px solid #B4543A' }}>
+        <Text style={{ fontSize: 21, color: '#B4543A', fontWeight: 'bold' }}>通信与安全：HTTPS + JWT</Text>
+        <Text style={{ fontSize: 17, color: '#5A6B80', marginTop: 6, lineHeight: 1.45 }}>全站 HTTPS 传输；JWT 维持登录会话；成绩提交带幂等 ID 与签名，防止重复与篡改。</Text>
+      </Box>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, bottom: 22 }}><Text style={{ fontSize: 14, color: '#6B7C93' }}>燕子快跑 · 课程项目开题答辩</Text></Box>
+  <Text style={{ position: 'absolute', right: 60, bottom: 22, fontSize: 14, color: '#6B7C93' }}>08</Text>
+  <Box style={{ position: 'absolute', top: 24, right: 60, width: 40, height: 40, borderRadius: 10, background: '#EEF3F9', justifyContent: 'center', alignItems: 'center' }}>
+    <FAIcon name='crow' style={{ fill: '#1B4F8C', width: 24, height: 24 }} />
+  </Box>
+</Slide>

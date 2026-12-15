@@ -1,0 +1,39 @@
+<Slide style={{ width: '1280px', height: '720px', padding: '60px', background: '#FCFBF7', position: 'relative' }}>
+  <Box style={{ position: 'relative' }}>
+    <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#2C3E50' }}>为什么做：VR 跑酷值得做，校园主题有真实需求</Text>
+    <Box style={{ height: 2, background: '#1B4F8C', marginTop: 12 }} />
+  </Box>
+  <Box style={{ flexDirection: 'row', gap: 28, marginTop: 24, height: 470 }}>
+    {/* 左：VR 学习场景图 */}
+    <Box style={{ width: 430, height: 470, borderRadius: 10, overflow: 'hidden', border: '3px solid #C9A227' }}>
+      <Image src="assets/learning_vr.png" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+    </Box>
+    {/* 右：当前情境 vs 切入点 */}
+    <Box style={{ flex: 1, gap: 16 }}>
+      <Box style={{ padding: 16, background: '#F7EBE8', borderRadius: 10, border: '1px solid #B4543A' }}>
+        <Text style={{ fontSize: 23, fontWeight: 'bold', color: '#A8442E' }}>当前情境 · 有什么问题</Text>
+        <Text style={{ fontSize: 19, color: '#2C3E50', marginTop: 8, lineHeight: 1.5 }}>
+          <span style={{ fontWeight: 'bold' }}>现有做法：</span>VR 休闲内容多为短时体验，上手门槛偏高<br />
+          <span style={{ fontWeight: 'bold' }}>主要困难：</span>晕动不适、缺乏复玩动机、场景与本校无关<br />
+          <span style={{ fontWeight: 'bold' }}>需求依据：</span>跑酷规则直观，新用户也能在几十秒内理解
+        </Text>
+      </Box>
+      <Box style={{ padding: 16, background: '#EEF3F9', borderRadius: 10, border: '1px solid #1B4F8C' }}>
+        <Text style={{ fontSize: 23, fontWeight: 'bold', color: '#1B4F8C' }}>项目切入点 · 我们改变什么</Text>
+        <Text style={{ fontSize: 19, color: '#2C3E50', marginTop: 8, lineHeight: 1.5 }}>
+          <span style={{ fontWeight: 'bold' }}>机会：</span>"跑得更远 + 刷新纪录"天然具备复玩动机<br />
+          <span style={{ fontWeight: 'bold' }}>改进：</span>用浙大宁理真实地标做场景，带来校园认同<br />
+          <span style={{ fontWeight: 'bold' }}>边界：</span>单关卡、无道具、无外观、免费课程演示
+        </Text>
+      </Box>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 62, padding: '14px 24px', background: '#F5EFD9', borderRadius: 10, border: '1px solid #C9A227' }}>
+    <Text style={{ fontSize: 20, color: '#7A5E14', fontWeight: 'bold' }}>选题依据：跑酷的"低门槛 + 强复玩"与本校学生需求契合，校园主题补齐了情感认同的空缺</Text>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, bottom: 22 }}><Text style={{ fontSize: 14, color: '#6B7C93' }}>燕子快跑 · 课程项目开题答辩</Text></Box>
+  <Text style={{ position: 'absolute', right: 60, bottom: 22, fontSize: 14, color: '#6B7C93' }}>03</Text>
+  <Box style={{ position: 'absolute', top: 24, right: 60, width: 40, height: 40, borderRadius: 10, background: '#EEF3F9', justifyContent: 'center', alignItems: 'center' }}>
+    <FAIcon name='crow' style={{ fill: '#1B4F8C', width: 24, height: 24 }} />
+  </Box>
+</Slide>

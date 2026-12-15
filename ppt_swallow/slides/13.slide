@@ -1,0 +1,22 @@
+<Slide style={{ width: '1280px', height: '720px', position: 'relative', padding: 0, background: '#1B4F8C' }}>
+  {/* 淡化铺底主视觉 */}
+  <Image src="assets/cover_campus.png" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.22 }} />
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', background: 'linear-gradient(180deg, rgba(27,79,140,0.55) 0%, rgba(27,79,140,0.35) 100%)' }} />
+  {/* 收束金句 */}
+  <Box style={{ position: 'absolute', top: 150, left: 80, width: 1000 }}>
+    <Text style={{ fontSize: 20, color: '#E8D9A8', letterSpacing: 4, fontWeight: 'bold' }}>燕子快跑 · 课程项目开题答辩</Text>
+    <Text style={{ fontSize: 66, color: '#FFFFFF', fontWeight: 'bold', marginTop: 20, lineHeight: 1.2 }}>让燕子陪你，跑遍宁理校园</Text>
+    <Box style={{ height: 3, width: 90, background: '#C9A227', marginTop: 24 }} />
+    <Text style={{ fontSize: 22, color: '#D6E2F0', marginTop: 22, lineHeight: 1.6 }}>面向本校学生的校园 VR 跑酷，以可运行成果和现场演示验证方案。</Text>
+  </Box>
+  {/* 落款 */}
+  <Box style={{ position: 'absolute', bottom: 70, left: 80, flexDirection: 'row', gap: 36 }}>
+    <Text style={{ fontSize: 18, color: '#C7D7EA' }}>课程：元宇宙技术基础</Text>
+    <Text style={{ fontSize: 18, color: '#C7D7EA' }}>小组：第一小组</Text>
+    <Text style={{ fontSize: 18, color: '#C7D7EA' }}>成员：殷小雯 · 范海燕 · 夏诗贻</Text>
+    <Text style={{ fontSize: 18, color: '#C7D7EA' }}>2026.12</Text>
+  </Box>
+  <Box style={{ position: 'absolute', bottom: 64, right: 80, padding: '10px 20px', background: 'rgba(255,255,255,0.14)', borderRadius: 10, border: '1px solid rgba(255,255,255,0.35)' }}>
+    <Text style={{ fontSize: 17, color: '#FFFFFF' }}>讨论重点：选题价值 · 技术可行性 · 成果验收</Text>
+  </Box>
+</Slide>

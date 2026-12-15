@@ -1,0 +1,49 @@
+<Slide style={{ width: '1280px', height: '720px', padding: '60px', background: '#FCFBF7', position: 'relative' }}>
+  <Box style={{ position: 'relative' }}>
+    <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#2C3E50' }}>预期结果：一套可完整演示的校园 VR 跑酷</Text>
+    <Box style={{ height: 2, background: '#1B4F8C', marginTop: 12 }} />
+  </Box>
+  <Box style={{ flexDirection: 'row', gap: 30, marginTop: 20, height: 420 }}>
+    {/* 左：巨型数字 */}
+    <Box style={{ width: 320, gap: 16 }}>
+      <Box style={{ padding: 14, background: '#1B4F8C', borderRadius: 12, justifyContent: 'center', alignItems: 'center', height: 200 }}>
+        <Text style={{ fontSize: 78, color: '#FFFFFF', fontWeight: 'bold', lineHeight: 1 }}>1</Text>
+        <Text style={{ fontSize: 28, color: '#E8D9A8', fontWeight: 'bold', marginTop: 4 }}>套完整闭环</Text>
+        <Text style={{ fontSize: 15, color: '#C7D7EA', marginTop: 6 }}>学号登录 → 跑酷 → 结算 → 排行榜</Text>
+      </Box>
+      <Box style={{ padding: 14, background: '#C9A227', borderRadius: 12, justifyContent: 'center', alignItems: 'center', height: 200 }}>
+        <Text style={{ fontSize: 78, color: '#FFFFFF', fontWeight: 'bold', lineHeight: 1 }}>8</Text>
+        <Text style={{ fontSize: 28, color: '#FFF6DC', fontWeight: 'bold', marginTop: 4 }}>步实施路径</Text>
+        <Text style={{ fontSize: 15, color: '#F3E8C4', marginTop: 6 }}>从环境搭建到真机交付</Text>
+      </Box>
+    </Box>
+    {/* 右：成果清单 */}
+    <Box style={{ flex: 1 }}>
+      <Text style={{ fontSize: 24, color: '#1B4F8C', fontWeight: 'bold', marginBottom: 14 }}>最终交付物</Text>
+      <Box style={{ gap: 11 }}>
+        {[
+          '可安装的 Android APK（PICO 4 真机可运行）',
+          '单主题校园关卡（图书信息中心 / 钟楼等 ≥4 处地标）',
+          '三类校园障碍：物品 / 校门设施 / 行走师生',
+          '学号注册登录与距离结算（成绩 = 跑动米数）',
+          '按已注册用户最佳距离排序的排行榜',
+          '需联网登录，断网无法进入游戏',
+          '演示视频 + 项目报告 + 源码仓库',
+        ].map((t, i) => (
+          <Box key={i} style={{ flexDirection: 'row', gap: 12, alignItems: 'center', padding: '10px 14px', background: '#EEF3F9', borderRadius: 10 }}>
+            <FAIcon name='check-circle' style={{ fill: '#1B4F8C', width: 22, height: 22 }} />
+            <Text style={{ fontSize: 18, color: '#2C3E50' }}>{t}</Text>
+          </Box>
+        ))}
+      </Box>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 46, padding: '12px 24px', background: '#F5EFD9', borderRadius: 10, border: '1px solid #C9A227' }}>
+    <Text style={{ fontSize: 18, color: '#7A5E14', fontWeight: 'bold' }}>验收标准：目标 72 FPS · 30 分钟无崩溃 · 未登录/断网不可进入游戏 · 排行榜按最佳距离降序</Text>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, bottom: 18 }}><Text style={{ fontSize: 14, color: '#6B7C93' }}>燕子快跑 · 课程项目开题答辩</Text></Box>
+  <Text style={{ position: 'absolute', right: 60, bottom: 18, fontSize: 14, color: '#6B7C93' }}>11</Text>
+  <Box style={{ position: 'absolute', top: 24, right: 60, width: 40, height: 40, borderRadius: 10, background: '#EEF3F9', justifyContent: 'center', alignItems: 'center' }}>
+    <FAIcon name='crow' style={{ fill: '#1B4F8C', width: 24, height: 24 }} />
+  </Box>
+</Slide>

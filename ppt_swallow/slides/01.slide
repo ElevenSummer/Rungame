@@ -1,0 +1,37 @@
+<Slide style={{ width: '1280px', height: '720px', position: 'relative', padding: 0, background: '#FCFBF7' }}>
+  {/* 满版主视觉 */}
+  <Image src="assets/cover_campus.png" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+  {/* 渐变蒙层：顶部浅色保证标题可读 */}
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', background: 'linear-gradient(180deg, rgba(255,253,247,0.92) 0%, rgba(255,253,247,0.70) 38%, rgba(255,253,247,0.10) 70%, rgba(255,253,247,0.0) 100%)' }} />
+  {/* 顶部标签 */}
+  <Box style={{ position: 'absolute', top: 52, left: 72 }}>
+    <Box style={{ display: 'inline-block', padding: '8px 20px', background: '#1B4F8C', borderRadius: 10 }}>
+      <Text style={{ fontSize: 18, color: '#FFFFFF', fontWeight: 'bold', letterSpacing: 2 }}>课程项目开题答辩</Text>
+    </Box>
+  </Box>
+  {/* 主标题区 */}
+  <Box style={{ position: 'absolute', top: 118, left: 72, width: 720 }}>
+    <Text style={{ fontSize: 84, fontWeight: 'bold', color: '#2C3E50', lineHeight: 1.1, textShadow: '3px 3px 0px rgba(255,201,60,0.85)' }}>燕子快跑</Text>
+    <Text style={{ fontSize: 30, color: '#1B4F8C', fontWeight: 'bold', marginTop: 14 }}>浙大宁理校园 · VR 跑酷游戏</Text>
+    <Text style={{ fontSize: 20, color: '#4A5B70', marginTop: 18, lineHeight: 1.5 }}>戴上 PICO，让燕子陪你跑遍宁理校园——校园主题与轻量前后端闭环的完整演示</Text>
+  </Box>
+  {/* 信息层：底部胶囊 */}
+  <Box style={{ position: 'absolute', bottom: 46, left: 72, flexDirection: 'row', gap: 14 }}>
+    <Box style={{ padding: '10px 20px', background: 'rgba(255,255,255,0.90)', borderRadius: 10, border: '1px solid #C9A227' }}>
+      <Text style={{ fontSize: 16, color: '#2C3E50' }}>元宇宙技术基础</Text>
+    </Box>
+    <Box style={{ padding: '10px 20px', background: 'rgba(255,255,255,0.90)', borderRadius: 10, border: '1px solid #C9A227' }}>
+      <Text style={{ fontSize: 16, color: '#2C3E50' }}>第一小组</Text>
+    </Box>
+    <Box style={{ padding: '10px 20px', background: 'rgba(255,255,255,0.90)', borderRadius: 10, border: '1px solid #C9A227' }}>
+      <Text style={{ fontSize: 16, color: '#2C3E50' }}>成员：殷小雯 · 范海燕 · 夏诗贻</Text>
+    </Box>
+    <Box style={{ padding: '10px 20px', background: 'rgba(255,255,255,0.90)', borderRadius: 10, border: '1px solid #C9A227' }}>
+      <Text style={{ fontSize: 16, color: '#2C3E50' }}>2026.12</Text>
+    </Box>
+  </Box>
+  {/* L3 燕子角标 */}
+  <Box style={{ position: 'absolute', top: 44, right: 56, width: 52, height: 52, borderRadius: 10, background: 'rgba(255,255,255,0.9)', justifyContent: 'center', alignItems: 'center' }}>
+    <FAIcon name='crow' style={{ fill: '#1B4F8C', width: 32, height: 32 }} />
+  </Box>
+</Slide>

@@ -1,0 +1,36 @@
+<Slide style={{ width: '1280px', height: '720px', padding: '60px', background: '#FCFBF7', position: 'relative' }}>
+  <Box style={{ position: 'relative' }}>
+    <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#2C3E50' }}>做什么：在经典跑酷里做出校园差异</Text>
+    <Box style={{ height: 2, background: '#1B4F8C', marginTop: 12 }} />
+  </Box>
+  <Box style={{ marginTop: 26, border: '1px solid #D7DFEA', borderRadius: 12, overflow: 'hidden' }}>
+    <Box style={{ flexDirection: 'row', background: '#1B4F8C' }}>
+      <Box style={{ width: 180, padding: '12px 16px' }}><Text style={{ fontSize: 18, color: '#FFFFFF', fontWeight: 'bold' }}>比较维度</Text></Box>
+      <Box style={{ width: 300, padding: '12px 16px' }}><Text style={{ fontSize: 18, color: '#FFFFFF', fontWeight: 'bold' }}>经典跑酷（神庙逃亡类）</Text></Box>
+      <Box style={{ width: 300, padding: '12px 16px' }}><Text style={{ fontSize: 18, color: '#FFFFFF', fontWeight: 'bold' }}>普通 VR 跑酷</Text></Box>
+      <Box style={{ flex: 1, padding: '12px 16px' }}><Text style={{ fontSize: 18, color: '#FFFFFF', fontWeight: 'bold' }}>燕子快跑（本项目）</Text></Box>
+    </Box>
+    {[
+      ['目标用户', '泛休闲用户', 'VR 玩家为主', '浙大宁波理工学院学生'],
+      ['核心玩法', '三车道避障', '移动躲避', '变道 / 跳 / 滑 / 躲师生'],
+      ['场景', '古迹 / 丛林', '抽象赛道', '浙大宁理真实校园地标'],
+      ['成绩口径', '分数 + 距离', '分数为主', '跑动距离（米）'],
+      ['校园认同', '无', '无', '强：熟悉场景与建筑'],
+    ].map((row, i) => (
+      <Box key={i} style={{ flexDirection: 'row', background: i % 2 === 0 ? '#FFFFFF' : '#EEF3F9', borderTop: '1px solid #E3E9F1' }}>
+        <Box style={{ width: 180, padding: '11px 16px' }}><Text style={{ fontSize: 17, color: '#2C3E50', fontWeight: 'bold' }}>{row[0]}</Text></Box>
+        <Box style={{ width: 300, padding: '11px 16px' }}><Text style={{ fontSize: 17, color: '#5A6B80' }}>{row[1]}</Text></Box>
+        <Box style={{ width: 300, padding: '11px 16px' }}><Text style={{ fontSize: 17, color: '#5A6B80' }}>{row[2]}</Text></Box>
+        <Box style={{ flex: 1, padding: '11px 16px' }}><Text style={{ fontSize: 17, color: '#1B4F8C', fontWeight: 'bold' }}>{row[3]}</Text></Box>
+      </Box>
+    ))}
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 62, padding: '14px 24px', background: '#F5EFD9', borderRadius: 10, border: '1px solid #C9A227' }}>
+    <Text style={{ fontSize: 20, color: '#7A5E14', fontWeight: 'bold' }}>差异化结论：用"校园认同 + 轻量前后端闭环"做出与通用跑酷的明显区隔</Text>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, bottom: 22 }}><Text style={{ fontSize: 14, color: '#6B7C93' }}>燕子快跑 · 课程项目开题答辩</Text></Box>
+  <Text style={{ position: 'absolute', right: 60, bottom: 22, fontSize: 14, color: '#6B7C93' }}>04</Text>
+  <Box style={{ position: 'absolute', top: 24, right: 60, width: 40, height: 40, borderRadius: 10, background: '#EEF3F9', justifyContent: 'center', alignItems: 'center' }}>
+    <FAIcon name='crow' style={{ fill: '#1B4F8C', width: 24, height: 24 }} />
+  </Box>
+</Slide>

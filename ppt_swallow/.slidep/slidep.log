@@ -1,0 +1,107 @@
+=== boot pid=24636 ts=2026-12-06 19:47:35.838 cwd=D:\yuanyuzhou\game\ppt_swallow argv=C:\Users\21913\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js create 燕子快跑_课程项目开题答辩.pptx ===
+[2026-12-06 19:47:35.835] [INFO ] [pid=24636] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+=== boot pid=18348 ts=2026-12-06 19:48:21.488 cwd=D:\yuanyuzhou\game\ppt_swallow argv=C:\Users\21913\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 燕子快跑_课程项目开题答辩.pptx --dsl-file slides/01.slide ===
+[2026-12-06 19:48:21.483] [INFO ] [pid=18348] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-12-06 19:48:21.638] [INFO ] [pid=18348] [slide-version] fileId=sid_mxbs version=0 filePath=D:\yuanyuzhou\game\ppt_swallow\燕子快跑_课程项目开题答辩.pptx
+=== boot pid=23976 ts=2026-12-06 19:49:01.109 cwd=D:\yuanyuzhou\game\ppt_swallow argv=C:\Users\21913\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 燕子快跑_课程项目开题答辩.pptx --dsl-file slides/02.slide ===
+[2026-12-06 19:49:01.106] [INFO ] [pid=23976] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-12-06 19:49:01.271] [INFO ] [pid=23976] [slide-version] fileId=sid_mxbs version=0 filePath=D:\yuanyuzhou\game\ppt_swallow\燕子快跑_课程项目开题答辩.pptx
+=== boot pid=45788 ts=2026-12-06 19:49:50.872 cwd=D:\yuanyuzhou\game\ppt_swallow argv=C:\Users\21913\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 燕子快跑_课程项目开题答辩.pptx --dsl-file slides/02.slide --page-index 1 ===
+[2026-12-06 19:49:50.867] [INFO ] [pid=45788] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-12-06 19:49:51.005] [INFO ] [pid=45788] [slide-version] fileId=sid_mxbs version=1 filePath=D:\yuanyuzhou\game\ppt_swallow\燕子快跑_课程项目开题答辩.pptx
+=== boot pid=33148 ts=2026-12-06 19:56:09.148 cwd=D:\yuanyuzhou\game\ppt_swallow argv=C:\Users\21913\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 燕子快跑_课程项目开题答辩.pptx --dsl-file slides/01.slide --page-index 0 ===
+[2026-12-06 19:56:09.144] [INFO ] [pid=33148] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-12-06 19:56:09.309] [INFO ] [pid=33148] [slide-version] fileId=sid_mxbs version=2 filePath=D:\yuanyuzhou\game\ppt_swallow\燕子快跑_课程项目开题答辩.pptx
+=== boot pid=7396 ts=2026-12-06 19:56:34.283 cwd=D:\yuanyuzhou\game\ppt_swallow argv=C:\Users\21913\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 燕子快跑_课程项目开题答辩.pptx --dsl-file slides/02.slide --page-index 1 ===
+[2026-12-06 19:56:34.279] [INFO ] [pid=7396] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-12-06 19:56:34.410] [INFO ] [pid=7396] [slide-version] fileId=sid_mxbs version=3 filePath=D:\yuanyuzhou\game\ppt_swallow\燕子快跑_课程项目开题答辩.pptx
+=== boot pid=30040 ts=2026-12-06 19:56:59.592 cwd=D:\yuanyuzhou\game\ppt_swallow argv=C:\Users\21913\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 燕子快跑_课程项目开题答辩.pptx --dsl-file slides/03.slide --page-index 2 ===
+[2026-12-06 19:56:59.588] [INFO ] [pid=30040] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-12-06 19:56:59.723] [INFO ] [pid=30040] [slide-version] fileId=sid_mxbs version=4 filePath=D:\yuanyuzhou\game\ppt_swallow\燕子快跑_课程项目开题答辩.pptx
+=== boot pid=48468 ts=2026-12-06 19:58:15.193 cwd=D:\yuanyuzhou\game\ppt_swallow argv=C:\Users\21913\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 燕子快跑_课程项目开题答辩.pptx --dsl-file slides/04.slide ===
+[2026-12-06 19:58:15.189] [INFO ] [pid=48468] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-12-06 19:58:15.317] [INFO ] [pid=48468] [slide-version] fileId=sid_mxbs version=5 filePath=D:\yuanyuzhou\game\ppt_swallow\燕子快跑_课程项目开题答辩.pptx
+=== boot pid=34276 ts=2026-12-06 19:59:14.087 cwd=D:\yuanyuzhou\game\ppt_swallow argv=C:\Users\21913\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 燕子快跑_课程项目开题答辩.pptx --dsl-file slides/05.slide ===
+[2026-12-06 19:59:14.083] [INFO ] [pid=34276] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-12-06 19:59:14.219] [INFO ] [pid=34276] [slide-version] fileId=sid_mxbs version=6 filePath=D:\yuanyuzhou\game\ppt_swallow\燕子快跑_课程项目开题答辩.pptx
+=== boot pid=34168 ts=2026-12-06 19:59:39.739 cwd=D:\yuanyuzhou\game\ppt_swallow argv=C:\Users\21913\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 燕子快跑_课程项目开题答辩.pptx --dsl-file slides/06.slide ===
+[2026-12-06 19:59:39.736] [INFO ] [pid=34168] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-12-06 19:59:39.866] [INFO ] [pid=34168] [slide-version] fileId=sid_mxbs version=7 filePath=D:\yuanyuzhou\game\ppt_swallow\燕子快跑_课程项目开题答辩.pptx
+=== boot pid=36016 ts=2026-12-06 20:00:24.123 cwd=D:\yuanyuzhou\game\ppt_swallow argv=C:\Users\21913\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 燕子快跑_课程项目开题答辩.pptx --dsl-file slides/06.slide --page-index 5 ===
+[2026-12-06 20:00:24.119] [INFO ] [pid=36016] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-12-06 20:00:24.243] [INFO ] [pid=36016] [slide-version] fileId=sid_mxbs version=8 filePath=D:\yuanyuzhou\game\ppt_swallow\燕子快跑_课程项目开题答辩.pptx
+=== boot pid=42764 ts=2026-12-06 20:02:09.836 cwd=D:\yuanyuzhou\game\ppt_swallow argv=C:\Users\21913\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 燕子快跑_课程项目开题答辩.pptx --dsl-file slides/07.slide ===
+[2026-12-06 20:02:09.832] [INFO ] [pid=42764] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-12-06 20:02:09.969] [INFO ] [pid=42764] [slide-version] fileId=sid_mxbs version=9 filePath=D:\yuanyuzhou\game\ppt_swallow\燕子快跑_课程项目开题答辩.pptx
+=== boot pid=35344 ts=2026-12-06 20:02:33.970 cwd=D:\yuanyuzhou\game\ppt_swallow argv=C:\Users\21913\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 燕子快跑_课程项目开题答辩.pptx --dsl-file slides/08.slide ===
+[2026-12-06 20:02:33.965] [INFO ] [pid=35344] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-12-06 20:02:34.103] [INFO ] [pid=35344] [slide-version] fileId=sid_mxbs version=10 filePath=D:\yuanyuzhou\game\ppt_swallow\燕子快跑_课程项目开题答辩.pptx
+=== boot pid=5232 ts=2026-12-06 20:04:31.085 cwd=D:\yuanyuzhou\game\ppt_swallow argv=C:\Users\21913\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 燕子快跑_课程项目开题答辩.pptx --dsl-file slides/09.slide ===
+[2026-12-06 20:04:31.080] [INFO ] [pid=5232] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-12-06 20:04:31.232] [INFO ] [pid=5232] [slide-version] fileId=sid_mxbs version=11 filePath=D:\yuanyuzhou\game\ppt_swallow\燕子快跑_课程项目开题答辩.pptx
+=== boot pid=22684 ts=2026-12-06 20:05:22.789 cwd=D:\yuanyuzhou\game\ppt_swallow argv=C:\Users\21913\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 燕子快跑_课程项目开题答辩.pptx --dsl-file slides/10.slide ===
+[2026-12-06 20:05:22.783] [INFO ] [pid=22684] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-12-06 20:05:22.955] [INFO ] [pid=22684] [slide-version] fileId=sid_mxbs version=12 filePath=D:\yuanyuzhou\game\ppt_swallow\燕子快跑_课程项目开题答辩.pptx
+=== boot pid=13452 ts=2026-12-06 20:06:22.531 cwd=D:\yuanyuzhou\game\ppt_swallow argv=C:\Users\21913\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 燕子快跑_课程项目开题答辩.pptx --dsl-file slides/11.slide ===
+[2026-12-06 20:06:22.528] [INFO ] [pid=13452] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-12-06 20:06:22.677] [INFO ] [pid=13452] [slide-version] fileId=sid_mxbs version=13 filePath=D:\yuanyuzhou\game\ppt_swallow\燕子快跑_课程项目开题答辩.pptx
+=== boot pid=27560 ts=2026-12-06 20:06:48.377 cwd=D:\yuanyuzhou\game\ppt_swallow argv=C:\Users\21913\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 燕子快跑_课程项目开题答辩.pptx --dsl-file slides/12.slide ===
+[2026-12-06 20:06:48.374] [INFO ] [pid=27560] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-12-06 20:06:48.508] [INFO ] [pid=27560] [slide-version] fileId=sid_mxbs version=14 filePath=D:\yuanyuzhou\game\ppt_swallow\燕子快跑_课程项目开题答辩.pptx
+=== boot pid=5872 ts=2026-12-06 20:07:13.377 cwd=D:\yuanyuzhou\game\ppt_swallow argv=C:\Users\21913\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 燕子快跑_课程项目开题答辩.pptx --dsl-file slides/13.slide ===
+[2026-12-06 20:07:13.373] [INFO ] [pid=5872] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-12-06 20:07:13.503] [INFO ] [pid=5872] [slide-version] fileId=sid_mxbs version=15 filePath=D:\yuanyuzhou\game\ppt_swallow\燕子快跑_课程项目开题答辩.pptx
+=== boot pid=27072 ts=2026-12-06 20:07:50.796 cwd=D:\yuanyuzhou\game\ppt_swallow argv=C:\Users\21913\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 燕子快跑_课程项目开题答辩.pptx --dsl-file slides/11.slide --page-index 10 ===
+[2026-12-06 20:07:50.791] [INFO ] [pid=27072] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-12-06 20:07:50.934] [INFO ] [pid=27072] [slide-version] fileId=sid_mxbs version=16 filePath=D:\yuanyuzhou\game\ppt_swallow\燕子快跑_课程项目开题答辩.pptx
+=== boot pid=44372 ts=2026-12-06 20:08:48.736 cwd=D:\yuanyuzhou\game\ppt_swallow argv=C:\Users\21913\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 燕子快跑_课程项目开题答辩.pptx --dsl-file slides/11.slide --page-index 10 ===
+[2026-12-06 20:08:48.732] [INFO ] [pid=44372] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-12-06 20:08:48.865] [INFO ] [pid=44372] [slide-version] fileId=sid_mxbs version=17 filePath=D:\yuanyuzhou\game\ppt_swallow\燕子快跑_课程项目开题答辩.pptx
+=== boot pid=30452 ts=2026-12-06 20:11:33.252 cwd=D:\yuanyuzhou\game\ppt_swallow argv=C:\Users\21913\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 燕子快跑_课程项目开题答辩.pptx --dsl-file slides/01.slide --page-index 0 ===
+[2026-12-06 20:11:33.249] [INFO ] [pid=30452] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-12-06 20:11:33.401] [INFO ] [pid=30452] [slide-version] fileId=sid_mxbs version=18 filePath=D:\yuanyuzhou\game\ppt_swallow\燕子快跑_课程项目开题答辩.pptx
+=== boot pid=32020 ts=2026-12-06 20:12:00.193 cwd=D:\yuanyuzhou\game\ppt_swallow argv=C:\Users\21913\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 燕子快跑_课程项目开题答辩.pptx --dsl-file slides/02.slide --page-index 1 ===
+[2026-12-06 20:12:00.189] [INFO ] [pid=32020] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-12-06 20:12:00.325] [INFO ] [pid=32020] [slide-version] fileId=sid_mxbs version=19 filePath=D:\yuanyuzhou\game\ppt_swallow\燕子快跑_课程项目开题答辩.pptx
+=== boot pid=45996 ts=2026-12-06 20:12:27.170 cwd=D:\yuanyuzhou\game\ppt_swallow argv=C:\Users\21913\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 燕子快跑_课程项目开题答辩.pptx --dsl-file slides/03.slide --page-index 2 ===
+[2026-12-06 20:12:27.165] [INFO ] [pid=45996] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-12-06 20:12:27.299] [INFO ] [pid=45996] [slide-version] fileId=sid_mxbs version=20 filePath=D:\yuanyuzhou\game\ppt_swallow\燕子快跑_课程项目开题答辩.pptx
+=== boot pid=14180 ts=2026-12-06 20:12:52.516 cwd=D:\yuanyuzhou\game\ppt_swallow argv=C:\Users\21913\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 燕子快跑_课程项目开题答辩.pptx --dsl-file slides/04.slide --page-index 3 ===
+[2026-12-06 20:12:52.511] [INFO ] [pid=14180] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-12-06 20:12:52.651] [INFO ] [pid=14180] [slide-version] fileId=sid_mxbs version=21 filePath=D:\yuanyuzhou\game\ppt_swallow\燕子快跑_课程项目开题答辩.pptx
+=== boot pid=16588 ts=2026-12-06 20:13:17.704 cwd=D:\yuanyuzhou\game\ppt_swallow argv=C:\Users\21913\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 燕子快跑_课程项目开题答辩.pptx --dsl-file slides/05.slide --page-index 4 ===
+[2026-12-06 20:13:17.701] [INFO ] [pid=16588] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-12-06 20:13:17.832] [INFO ] [pid=16588] [slide-version] fileId=sid_mxbs version=22 filePath=D:\yuanyuzhou\game\ppt_swallow\燕子快跑_课程项目开题答辩.pptx
+=== boot pid=47732 ts=2026-12-06 20:13:39.964 cwd=D:\yuanyuzhou\game\ppt_swallow argv=C:\Users\21913\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 燕子快跑_课程项目开题答辩.pptx --dsl-file slides/05.slide --page-index 4 ===
+[2026-12-06 20:13:39.961] [INFO ] [pid=47732] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-12-06 20:13:40.096] [INFO ] [pid=47732] [slide-version] fileId=sid_mxbs version=23 filePath=D:\yuanyuzhou\game\ppt_swallow\燕子快跑_课程项目开题答辩.pptx
+=== boot pid=3856 ts=2026-12-06 20:14:05.842 cwd=D:\yuanyuzhou\game\ppt_swallow argv=C:\Users\21913\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 燕子快跑_课程项目开题答辩.pptx --dsl-file slides/06.slide --page-index 5 ===
+[2026-12-06 20:14:05.838] [INFO ] [pid=3856] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-12-06 20:14:05.977] [INFO ] [pid=3856] [slide-version] fileId=sid_mxbs version=24 filePath=D:\yuanyuzhou\game\ppt_swallow\燕子快跑_课程项目开题答辩.pptx
+=== boot pid=33912 ts=2026-12-06 20:14:31.360 cwd=D:\yuanyuzhou\game\ppt_swallow argv=C:\Users\21913\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 燕子快跑_课程项目开题答辩.pptx --dsl-file slides/07.slide --page-index 6 ===
+[2026-12-06 20:14:31.357] [INFO ] [pid=33912] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-12-06 20:14:31.493] [INFO ] [pid=33912] [slide-version] fileId=sid_mxbs version=25 filePath=D:\yuanyuzhou\game\ppt_swallow\燕子快跑_课程项目开题答辩.pptx
+=== boot pid=36468 ts=2026-12-06 20:15:13.670 cwd=D:\yuanyuzhou\game\ppt_swallow argv=C:\Users\21913\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 燕子快跑_课程项目开题答辩.pptx --dsl-file slides/10.slide --page-index 9 ===
+[2026-12-06 20:15:13.666] [INFO ] [pid=36468] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-12-06 20:15:13.796] [INFO ] [pid=36468] [slide-version] fileId=sid_mxbs version=26 filePath=D:\yuanyuzhou\game\ppt_swallow\燕子快跑_课程项目开题答辩.pptx
+=== boot pid=36212 ts=2026-12-06 20:15:39.645 cwd=D:\yuanyuzhou\game\ppt_swallow argv=C:\Users\21913\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 燕子快跑_课程项目开题答辩.pptx --dsl-file slides/11.slide --page-index 10 ===
+[2026-12-06 20:15:39.640] [INFO ] [pid=36212] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-12-06 20:15:39.787] [INFO ] [pid=36212] [slide-version] fileId=sid_mxbs version=27 filePath=D:\yuanyuzhou\game\ppt_swallow\燕子快跑_课程项目开题答辩.pptx
+=== boot pid=46472 ts=2026-12-06 20:16:06.177 cwd=D:\yuanyuzhou\game\ppt_swallow argv=C:\Users\21913\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 燕子快跑_课程项目开题答辩.pptx --dsl-file slides/13.slide --page-index 12 ===
+[2026-12-06 20:16:06.172] [INFO ] [pid=46472] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-12-06 20:16:06.306] [INFO ] [pid=46472] [slide-version] fileId=sid_mxbs version=28 filePath=D:\yuanyuzhou\game\ppt_swallow\燕子快跑_课程项目开题答辩.pptx
+=== boot pid=8472 ts=2026-12-06 20:16:40.484 cwd=D:\yuanyuzhou\game\ppt_swallow argv=C:\Users\21913\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 燕子快跑_课程项目开题答辩.pptx --dsl-file slides/09.slide --page-index 8 ===
+[2026-12-06 20:16:40.480] [INFO ] [pid=8472] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-12-06 20:16:40.622] [INFO ] [pid=8472] [slide-version] fileId=sid_mxbs version=29 filePath=D:\yuanyuzhou\game\ppt_swallow\燕子快跑_课程项目开题答辩.pptx
+=== boot pid=48248 ts=2026-12-06 20:32:11.347 cwd=D:\yuanyuzhou\game\ppt_swallow argv=C:\Users\21913\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 燕子快跑_课程项目开题答辩.pptx --dsl-file slides/01.slide --page-index 0 ===
+[2026-12-06 20:32:11.343] [INFO ] [pid=48248] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-12-06 20:32:11.529] [INFO ] [pid=48248] [slide-version] fileId=sid_mxbs version=30 filePath=D:\yuanyuzhou\game\ppt_swallow\燕子快跑_课程项目开题答辩.pptx
+=== boot pid=45756 ts=2026-12-06 20:32:26.314 cwd=D:\yuanyuzhou\game\ppt_swallow argv=C:\Users\21913\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 燕子快跑_课程项目开题答辩.pptx --dsl-file slides/07.slide --page-index 6 ===
+[2026-12-06 20:32:26.309] [INFO ] [pid=45756] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-12-06 20:32:26.495] [INFO ] [pid=45756] [slide-version] fileId=sid_mxbs version=31 filePath=D:\yuanyuzhou\game\ppt_swallow\燕子快跑_课程项目开题答辩.pptx
+=== boot pid=26084 ts=2026-12-06 20:32:41.437 cwd=D:\yuanyuzhou\game\ppt_swallow argv=C:\Users\21913\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 燕子快跑_课程项目开题答辩.pptx --dsl-file slides/08.slide --page-index 7 ===
+[2026-12-06 20:32:41.433] [INFO ] [pid=26084] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-12-06 20:32:41.555] [INFO ] [pid=26084] [slide-version] fileId=sid_mxbs version=32 filePath=D:\yuanyuzhou\game\ppt_swallow\燕子快跑_课程项目开题答辩.pptx
+=== boot pid=19680 ts=2026-12-06 20:32:54.783 cwd=D:\yuanyuzhou\game\ppt_swallow argv=C:\Users\21913\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 燕子快跑_课程项目开题答辩.pptx --dsl-file slides/13.slide --page-index 12 ===
+[2026-12-06 20:32:54.779] [INFO ] [pid=19680] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-12-06 20:32:54.929] [INFO ] [pid=19680] [slide-version] fileId=sid_mxbs version=33 filePath=D:\yuanyuzhou\game\ppt_swallow\燕子快跑_课程项目开题答辩.pptx

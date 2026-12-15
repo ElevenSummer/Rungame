@@ -1,0 +1,60 @@
+<Slide style={{ width: '1280px', height: '720px', padding: '60px', background: '#FCFBF7', position: 'relative' }}>
+  <Box style={{ position: 'relative' }}>
+    <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#2C3E50' }}>打算怎么做：客户端 + 轻量后端的前后端闭环</Text>
+    <Box style={{ height: 2, background: '#1B4F8C', marginTop: 12 }} />
+  </Box>
+  {/* 三层架构 */}
+  <Box style={{ gap: 16, marginTop: 26 }}>
+    {/* 交互层 */}
+    <Box style={{ flexDirection: 'row', alignItems: 'stretch', gap: 0, border: '1px solid #D7DFEA', borderRadius: 12, overflow: 'hidden' }}>
+      <Box style={{ width: 150, background: '#1B4F8C', padding: 16, justifyContent: 'center' }}>
+        <Text style={{ fontSize: 20, color: '#FFFFFF', fontWeight: 'bold' }}>交互层</Text>
+        <Text style={{ fontSize: 13, color: '#C7D7EA', marginTop: 4 }}>Interaction</Text>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'row', gap: 12, padding: 14, background: '#FFFFFF', alignItems: 'center' }}>
+        {['PICO 4 手柄输入', 'VR 射线交互', 'Unity URP 渲染'].map((t, i) => (
+          <Box key={i} style={{ flex: 1, padding: '12px 8px', background: '#EEF3F9', borderRadius: 8, justifyContent: 'center', alignItems: 'center' }}>
+            <Text style={{ fontSize: 17, color: '#2C3E50', fontWeight: 'bold' }}>{t}</Text>
+          </Box>
+        ))}
+      </Box>
+    </Box>
+    {/* 应用层 */}
+    <Box style={{ flexDirection: 'row', alignItems: 'stretch', gap: 0, border: '1px solid #D7DFEA', borderRadius: 12, overflow: 'hidden' }}>
+      <Box style={{ width: 150, background: '#2E6BB0', padding: 16, justifyContent: 'center' }}>
+        <Text style={{ fontSize: 20, color: '#FFFFFF', fontWeight: 'bold' }}>应用层</Text>
+        <Text style={{ fontSize: 13, color: '#D6E4F2', marginTop: 4 }}>Application</Text>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'row', gap: 10, padding: 14, background: '#FFFFFF', alignItems: 'center' }}>
+        {['PlayerController', 'TrackGenerator', 'GameFlow', 'UIManager', 'NetworkClient'].map((t, i) => (
+          <Box key={i} style={{ flex: 1, padding: '12px 6px', background: '#EEF3F9', borderRadius: 8, justifyContent: 'center', alignItems: 'center' }}>
+            <Text style={{ fontSize: 14, color: '#2C3E50', fontWeight: 'bold' }}>{t}</Text>
+          </Box>
+        ))}
+      </Box>
+    </Box>
+    {/* 数据层 */}
+    <Box style={{ flexDirection: 'row', alignItems: 'stretch', gap: 0, border: '1px solid #D7DFEA', borderRadius: 12, overflow: 'hidden' }}>
+      <Box style={{ width: 150, background: '#8A6D1F', padding: 16, justifyContent: 'center' }}>
+        <Text style={{ fontSize: 20, color: '#FFFFFF', fontWeight: 'bold' }}>数据层</Text>
+        <Text style={{ fontSize: 13, color: '#F0E6C8', marginTop: 4 }}>Data</Text>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'row', gap: 12, padding: 14, background: '#FFFFFF', alignItems: 'center' }}>
+        {['MySQL：用户与成绩', 'Redis Sorted Set：排行榜', '登录态与网络状态校验'].map((t, i) => (
+          <Box key={i} style={{ flex: 1, padding: '12px 8px', background: '#F7F3E6', borderRadius: 8, justifyContent: 'center', alignItems: 'center' }}>
+            <Text style={{ fontSize: 15, color: '#5A4E1F', fontWeight: 'bold' }}>{t}</Text>
+          </Box>
+        ))}
+      </Box>
+    </Box>
+  </Box>
+  {/* 数据流说明 */}
+  <Box style={{ marginTop: 18, padding: '14px 20px', background: '#EEF3F9', borderRadius: 10, borderLeft: '4px solid #1B4F8C' }}>
+    <Text style={{ fontSize: 18, color: '#2C3E50', lineHeight: 1.5 }}>数据流向：手柄输入 → 应用逻辑 → 距离结算 → HTTPS 上传 → 数据库持久化 + Redis 排名；游戏需全程联网，断网无法进入与游玩。</Text>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, bottom: 22 }}><Text style={{ fontSize: 14, color: '#6B7C93' }}>燕子快跑 · 课程项目开题答辩</Text></Box>
+  <Text style={{ position: 'absolute', right: 60, bottom: 22, fontSize: 14, color: '#6B7C93' }}>07</Text>
+  <Box style={{ position: 'absolute', top: 24, right: 60, width: 40, height: 40, borderRadius: 10, background: '#EEF3F9', justifyContent: 'center', alignItems: 'center' }}>
+    <FAIcon name='crow' style={{ fill: '#1B4F8C', width: 24, height: 24 }} />
+  </Box>
+</Slide>

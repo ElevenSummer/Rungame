@@ -1,0 +1,41 @@
+<Slide style={{ width: '1280px', height: '720px', padding: '60px', background: '#FCFBF7', position: 'relative' }}>
+  {/* 标题组：主标题 + 贯通细线 */}
+  <Box style={{ position: 'relative' }}>
+    <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#2C3E50' }}>项目概览：给学生一款"跑得更远"的校园 VR 跑酷</Text>
+    <Box style={{ height: 2, background: '#1B4F8C', marginTop: 12, marginBottom: 4 }} />
+  </Box>
+  {/* 主体：左图 6 : 右文 4 */}
+  <Box style={{ flexDirection: 'row', gap: 32, marginTop: 24, height: 470 }}>
+    {/* 左：主视觉 */}
+    <Box style={{ width: 620, height: 470, borderRadius: 10, overflow: 'hidden', border: '3px solid #C9A227' }}>
+      <Image src="assets/gameplay_scene.png" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+    </Box>
+    {/* 右：三块信息 */}
+    <Box style={{ flex: 1, gap: 14 }}>
+      <Box style={{ padding: 16, background: '#EEF3F9', borderRadius: 10, borderLeft: '5px solid #1B4F8C' }}>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#1B4F8C' }}>服务对象</Text>
+        <Text style={{ fontSize: 19, color: '#2C3E50', marginTop: 6, lineHeight: 1.45 }}>浙大宁波理工学院的在校学生；想体验校园主题跑酷、有校园认同感的人</Text>
+      </Box>
+      <Box style={{ padding: 16, background: '#EEF3F9', borderRadius: 10, borderLeft: '5px solid #C9A227' }}>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#7A5E14' }}>核心问题</Text>
+        <Text style={{ fontSize: 19, color: '#2C3E50', marginTop: 6, lineHeight: 1.45 }}>VR 休闲内容上手门槛高、缺少复玩动机，且没有贴近本校的校园场景</Text>
+      </Box>
+      <Box style={{ padding: 16, background: '#EEF3F9', borderRadius: 10, borderLeft: '5px solid #B4543A' }}>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#A8442E' }}>最小成果</Text>
+        <Text style={{ fontSize: 19, color: '#2C3E50', marginTop: 6, lineHeight: 1.45 }}>一套可完整演示的前后端闭环：学号注册登录 → 跑酷 → 距离结算 → 排行榜</Text>
+      </Box>
+    </Box>
+  </Box>
+  {/* 结论条 */}
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 62, padding: '14px 24px', background: '#F5EFD9', borderRadius: 10, border: '1px solid #C9A227' }}>
+    <Text style={{ fontSize: 20, color: '#7A5E14', fontWeight: 'bold' }}>一句话定位：以"燕子伴飞 + 宁理学子 + 距离挑战"做一款易上手、有校园温度的单关卡 VR 跑酷</Text>
+  </Box>
+  {/* 页尾 */}
+  <Box style={{ position: 'absolute', left: 60, bottom: 22, flexDirection: 'row', gap: 20 }}>
+    <Text style={{ fontSize: 14, color: '#6B7C93' }}>燕子快跑 · 课程项目开题答辩</Text>
+  </Box>
+  <Text style={{ position: 'absolute', right: 60, bottom: 22, fontSize: 14, color: '#6B7C93' }}>02</Text>
+  <Box style={{ position: 'absolute', top: 24, right: 60, width: 40, height: 40, borderRadius: 10, background: '#EEF3F9', justifyContent: 'center', alignItems: 'center' }}>
+    <FAIcon name='crow' style={{ fill: '#1B4F8C', width: 24, height: 24 }} />
+  </Box>
+</Slide>

@@ -106,10 +106,11 @@ namespace CoinRushVR
             OnCoinChanged?.Invoke(0);
         }
 
-        public void AddCoin()
+        /// <summary>增加金币数：普通金币加 1，特殊金币加 5。</summary>
+        public void AddCoin(int amount = 1)
         {
             if (!IsRunning) return;
-            Coins++;
+            Coins += amount;
             OnCoinChanged?.Invoke(Coins);
         }
 
