@@ -17,6 +17,31 @@ namespace CoinRushVR
         private const string NamePrefix = "RunGame_Name_";
         private const char Sep = ',';
 
+        // 从后端 MySQL 拉取的排行榜缓存（仅用于展示，数据源在服务端）
+        private static List<Entry> cachedEntries = new List<Entry>();
+
+        /// <summary>用后端返回的数据刷新本地展示缓存。</summary>
+        public static void SetCachedEntries(List<Entry> list)
+        {
+            cachedEntries = list ?? new List<Entry>();
+        }
+
+        /// <summary>返回后端排行榜缓存。若尚未拉取过，回退到本地 PlayerPrefs 记录（兼容离线查看）。</summary>
+        public static List<Entry> GetAll()
+        {
+            if (cachedEntries != null && cachedEntries.Count > 0)
+            {
+                var copy = new List<Entry>(cachedEntries);
+                copy.Sort(delegate (Entry a, Entry b)
+                {
+                    int c = b.Meters.CompareTo(a.Meters);
+                    return c != 0 ? c : a.Seconds.CompareTo(b.Seconds);
+                });
+                return copy;
+            }
+            return GetAllLocal();
+        }
+
         [Serializable]
         public class Entry
         {
@@ -86,8 +111,8 @@ namespace CoinRushVR
             }
         }
 
-        /// <summary>按米数降序、同米数按用时升序返回所有有成绩的学号（含用户名）。</summary>
-        public static List<Entry> GetAll()
+        /// <summary>本地 PlayerPrefs 兜底：按米数降序、同米数按用时升序返回所有有成绩的学号。</summary>
+        private static List<Entry> GetAllLocal()
         {
             var result = new List<Entry>();
             string raw = PlayerPrefs.GetString(UserListKey, "");

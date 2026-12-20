@@ -26,8 +26,11 @@ namespace CoinRushVR
         private GameObject registerForm;
         private GameObject startGameForm;
         private GameObject leaderboardForm;
+        private GameObject galleryForm;
+        private Text galleryText;
         private RectTransform leaderboardContent;
         private Text startGameUserText;
+        private Text highFiveModeText;
         private Text leaderboardResultText;
         private Text leaderboardBackLabel;
         private Button leaderboardBackBtn;
@@ -228,6 +231,10 @@ namespace CoinRushVR
             leaderboardForm = CreateForm(authPanel.transform, "LeaderboardForm");
             BuildLeaderboardForm(leaderboardForm.transform);
             leaderboardForm.SetActive(false);
+
+            galleryForm = CreateForm(authPanel.transform, "GalleryForm");
+            BuildGalleryForm(galleryForm.transform);
+            galleryForm.SetActive(false);
         }
 
         /// <summary>在登录框内部铺满的表单容器。</summary>
@@ -332,6 +339,59 @@ namespace CoinRushVR
             leaderboardBackBtn = CreateButton(parent, "BackBtn", "返回首页", Vector2.zero, Vector2.zero,
                 new Vector2(200f, 56f), new Vector2(28f, 26f), OnLeaderboardBack);
             leaderboardBackLabel = leaderboardBackBtn.GetComponentInChildren<Text>(true);
+
+            CreateButton(parent, "GalleryBtn", "地标图鉴", Vector2.one, Vector2.one,
+                new Vector2(200f, 56f), new Vector2(-28f, -26f), ShowGallery,
+                new Color(0.55f, 0.42f, 0.72f, 1f));
+        }
+
+        /// <summary>地标图鉴：列出 8 个宁理地标，点亮彩色、未点亮灰色。</summary>
+        private void BuildGalleryForm(Transform parent)
+        {
+            CreateText(parent, "Title", "宁理地标图鉴", 42, new Color(0.42f, 0.28f, 0.62f),
+                TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(0f, 250f));
+
+            galleryText = CreateText(parent, "GalleryList", "", 24, new Color(0.30f, 0.26f, 0.22f),
+                TextAnchor.UpperCenter, new Vector2(0.5f, 0.5f), new Vector2(20f, 370f), new Vector2(0f, 20f));
+
+            CreateButton(parent, "GalleryBack", "返回排行榜", Vector2.zero, Vector2.zero,
+                new Vector2(220f, 56f), new Vector2(28f, 26f), OnGalleryBack);
+        }
+
+        private void ShowGallery()
+        {
+            leaderboardForm.SetActive(false);
+            galleryForm.SetActive(true);
+            RefreshGallery();
+        }
+
+        private void OnGalleryBack()
+        {
+            galleryForm.SetActive(false);
+            leaderboardForm.SetActive(true);
+        }
+
+        private void RefreshGallery()
+        {
+            if (galleryText == null) return;
+            LandmarkCheckin lc = LandmarkCheckin.Instance;
+            var sb = new System.Text.StringBuilder();
+            if (lc != null)
+            {
+                sb.AppendLine("累计点亮 " + lc.TotalUnlockedCount + " / " + LandmarkCheckin.LandmarkNames.Length + "  ·  本局打卡 " + lc.RunCheckedCount);
+                sb.AppendLine();
+                for (int i = 0; i < LandmarkCheckin.LandmarkNames.Length; i++)
+                {
+                    bool lit = lc.IsUnlocked(i);
+                    bool now = lc.IsCheckedThisRun(i);
+                    sb.AppendLine((lit ? "★ " : "☆ ") + LandmarkCheckin.LandmarkNames[i] + (now ? "  ← 本局" : ""));
+                }
+            }
+            else
+            {
+                sb.AppendLine("地标系统未就绪");
+            }
+            galleryText.text = sb.ToString();
         }
 
         /// <summary>排行榜返回按钮：结算弹窗回到开始游戏页，普通浏览回到首页。</summary>
@@ -449,11 +509,17 @@ namespace CoinRushVR
             startGameUserText = CreateText(parent, "User", "", 26, new Color(0.40f, 0.30f, 0.15f),
                 TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(0f, 70f));
 
+            // 击掌效果在跑酷过程中选择（金币达门槛 → 挥手击掌 → 选加速/护盾）
+            highFiveModeText = CreateText(parent, "HighFiveMode",
+                "金币达 60 可挥手与燕子击掌，击掌后跑酷中选加速或护盾", 18,
+                new Color(0.45f, 0.35f, 0.60f), TextAnchor.MiddleCenter,
+                new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(0f, 132f));
+
             CreateButton(parent, "StartBtn", "开始游戏", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
                 new Vector2(320f, 84f), new Vector2(0f, -35f), OnStartGameClick,
                 new Color(0.36f, 0.78f, 0.52f, 1f));
 
-            CreateText(parent, "Hint", "A/D 变道 · W/空格 跳跃 · S/Ctrl 滑铲", 20,
+            CreateText(parent, "Hint", "手柄：左手柄上下跳/滑 · 右手柄左右变道 · 挥手击掌", 19,
                 new Color(0.40f, 0.42f, 0.50f), TextAnchor.MiddleCenter,
                 new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(0f, -160f));
 
@@ -467,6 +533,7 @@ namespace CoinRushVR
             loginForm.SetActive(false);
             registerForm.SetActive(false);
             leaderboardForm.SetActive(false);
+            if (galleryForm != null) galleryForm.SetActive(false);
             startGameForm.SetActive(true);
 
             string id = AuthState.CurrentStudentId;
@@ -493,6 +560,7 @@ namespace CoinRushVR
             registerForm.SetActive(false);
             startGameForm.SetActive(false);
             leaderboardForm.SetActive(false);
+            if (galleryForm != null) galleryForm.SetActive(false);
             welcomeForm.SetActive(true);
         }
 
@@ -500,6 +568,7 @@ namespace CoinRushVR
         {
             welcomeForm.SetActive(false);
             leaderboardForm.SetActive(false);
+            if (galleryForm != null) galleryForm.SetActive(false);
             loginForm.SetActive(false);
             startGameForm.SetActive(false);
             registerForm.SetActive(true);
@@ -511,6 +580,7 @@ namespace CoinRushVR
         {
             welcomeForm.SetActive(false);
             leaderboardForm.SetActive(false);
+            if (galleryForm != null) galleryForm.SetActive(false);
             registerForm.SetActive(false);
             startGameForm.SetActive(false);
             loginForm.SetActive(true);
@@ -543,7 +613,24 @@ namespace CoinRushVR
             RefreshLeaderboard();
         }
 
+        /// <summary>先从后端 MySQL 拉取最新排行榜，再渲染。断网时回退到本地缓存展示。</summary>
         private void RefreshLeaderboard()
+        {
+            NetworkClient net = NetworkClient.Instance;
+            if (net == null) { RenderBoard(); return; }
+            net.RefreshBoardCache((okNet, msg) => {
+                RenderBoard();
+                if (!okNet && leaderboardResultText != null)
+                {
+                    // 渲染完成后追加离线提示，避免被 RenderBoard 覆盖
+                    leaderboardResultText.text = "离线：显示本机记录（" + msg + "）";
+                    leaderboardResultText.color = new Color(0.75f, 0.45f, 0.20f);
+                }
+            });
+        }
+
+        /// <summary>用当前缓存渲染排行榜表格。</summary>
+        private void RenderBoard()
         {
             // 结算弹窗显示本局成绩提示；普通浏览不显示
             if (leaderboardResultText != null)
@@ -635,23 +722,28 @@ namespace CoinRushVR
                 return;
             }
 
-            string key = Prefix + id;
-            if (PlayerPrefs.HasKey(key))
+            // 注册走后端 API（账号存 MySQL）；断网时给出提示，不本地伪造账号
+            NetworkClient net = NetworkClient.Instance;
+            if (net == null)
             {
-                SetRegError("该学号已注册，请直接登录");
+                SetRegError("网络模块未就绪，请稍后再试");
                 return;
             }
-
-            PlayerPrefs.SetString(key, Hash(pwd));
-            PlayerPrefs.Save();
-            LeaderboardStore.SetUserName(id, name);
-            LeaderboardStore.EnsureUser(id);
-
-            ShowLogin();
-            loginId.text = id;
-            loginPwd.text = "";
-            loginMsg.color = new Color(0.20f, 0.65f, 0.30f);
-            loginMsg.text = "注册成功，请登录";
+            regMsg.color = new Color(0.40f, 0.55f, 0.75f);
+            regMsg.text = "正在注册…";
+            net.Register(id, name, pwd, resp => {
+                if (resp == null || !resp.ok)
+                {
+                    SetRegError(resp != null ? resp.msg : "注册失败，请检查后端是否已启动");
+                    return;
+                }
+                LeaderboardStore.SetUserName(id, name);
+                ShowLogin();
+                loginId.text = id;
+                loginPwd.text = "";
+                loginMsg.color = new Color(0.20f, 0.65f, 0.30f);
+                loginMsg.text = "注册成功，请登录";
+            });
         }
 
         private void OnLoginClick()
@@ -665,24 +757,29 @@ namespace CoinRushVR
                 return;
             }
 
-            string key = Prefix + id;
-            if (!PlayerPrefs.HasKey(key))
+            // 登录走后端 API（账号校验在 MySQL + bcrypt）
+            NetworkClient net = NetworkClient.Instance;
+            if (net == null)
             {
-                SetLoginError("该学号未注册，请先注册");
+                SetLoginError("网络模块未就绪，请稍后再试");
                 return;
             }
-            if (PlayerPrefs.GetString(key) != Hash(pwd))
-            {
-                SetLoginError("密码错误");
-                return;
-            }
-
-            loginMsg.color = new Color(0.20f, 0.65f, 0.30f);
-            loginMsg.text = "登录成功！";
-            LeaderboardStore.EnsureUser(id);
-            AuthState.Login(id);
-            // 登录不直接开跑，先进「开始游戏」页
-            ShowStartGame();
+            loginMsg.color = new Color(0.40f, 0.55f, 0.75f);
+            loginMsg.text = "正在登录…";
+            net.Login(id, pwd, resp => {
+                if (resp == null || !resp.ok)
+                {
+                    SetLoginError(resp != null ? resp.msg : "登录失败，请检查后端是否已启动");
+                    return;
+                }
+                // 用后端返回的用户名刷新本地展示，保证排行榜姓名正确
+                if (!string.IsNullOrEmpty(resp.userName)) LeaderboardStore.SetUserName(id, resp.userName);
+                loginMsg.color = new Color(0.20f, 0.65f, 0.30f);
+                loginMsg.text = "登录成功！";
+                AuthState.Login(id);
+                // 登录不直接开跑，先进「开始游戏」页
+                ShowStartGame();
+            });
         }
 
         private void SetRegError(string msg)

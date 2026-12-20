@@ -1,0 +1,17 @@
+{
+  "name": "swallow-run-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "燕子快跑 - 玩家账号与排行榜后端 (Node.js + Express + MySQL)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "init-db": "node init-db.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "mysql2": "^3.6.5",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5"
+  }
+}

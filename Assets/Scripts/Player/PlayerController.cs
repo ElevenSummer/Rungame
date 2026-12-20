@@ -12,7 +12,10 @@ namespace CoinRushVR
     public class PlayerController : MonoBehaviour
     {
         [Header("移动参数（真机验手感后锁定，锁定前不要按参数改场景尺寸）")]
-        public float forwardSpeed = 8f;      // 自动前进速度 m/s
+        public float forwardSpeed = 8f;      // 自动前进速度（起步）m/s
+        [Header("随距离递增的速度")]
+        public float speedRampPerMeter = 0.012f; // 每跑 1 米增加的速度 m/s
+        public float maxSpeedBonus = 7f;     // 速度加成上限 m/s（最快约 15 m/s）
         public float laneWidth = 2f;         // 车道间距 m
         public float laneChangeTime = 0.15f; // 变道缓动时间 s
         public float jumpHeight = 1.6f;      // 跳跃高度 m
@@ -29,9 +32,18 @@ namespace CoinRushVR
         private float standHeight;
         private float standCenterY;
 
+        // 握把冲刺：按住握把消耗体力加速，松开恢复
+        private float stamina = 1f;
+        public float Stamina => stamina;
+        public bool IsSprinting { get; private set; }
+
         public PlayerState State => state;
         public int LaneIndex => laneIndex;
         public float DistanceMeters => Mathf.Max(0f, transform.position.z);
+
+        /// <summary>当前自动前进速度：随已跑距离线性递增，带上限。</summary>
+        public float CurrentForwardSpeed => forwardSpeed +
+            Mathf.Min(maxSpeedBonus, DistanceMeters * speedRampPerMeter);
 
         private void Awake()
         {
@@ -86,10 +98,28 @@ namespace CoinRushVR
                 verticalVelocity = -1f;
             }
 
+            // 握把冲刺：按住握把消耗体力加速，松开恢复
+            VRInput vr = VRInput.Instance;
+            bool wantSprint = vr != null && vr.GripHeld && stamina > 0f;
+            if (wantSprint)
+            {
+                IsSprinting = true;
+                stamina = Mathf.Max(0f, stamina - Time.deltaTime * 0.35f);
+                if (stamina <= 0f) IsSprinting = false;
+            }
+            else
+            {
+                IsSprinting = false;
+                stamina = Mathf.Min(1f, stamina + Time.deltaTime * 0.25f);
+            }
+            float sprintBoost = IsSprinting ? 1.6f : 1f;
+
+            // 击掌加速：读 GameFlow 的倍率（护盾/加速状态由 HighFiveController 驱动）
+            float boost = GameFlow.Instance != null ? GameFlow.Instance.SpeedMultiplier : 1f;
             Vector3 motion = new Vector3(
                 newX - transform.position.x,
                 verticalVelocity * Time.deltaTime,
-                forwardSpeed * Time.deltaTime);
+                CurrentForwardSpeed * boost * sprintBoost * Time.deltaTime);
             controller.Move(motion);
 
             if (state == PlayerState.Jump && controller.isGrounded && verticalVelocity < 0f)
@@ -149,6 +179,8 @@ namespace CoinRushVR
             controller.enabled = true;
             laneIndex = 1;
             state = PlayerState.Run;
+            stamina = 1f;
+            IsSprinting = false;
             verticalVelocity = 0f;
             slideTimer = 0f;
             xVelocity = 0f;

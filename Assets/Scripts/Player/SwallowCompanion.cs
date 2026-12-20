@@ -22,6 +22,13 @@ namespace CoinRushVR
         private Transform wingR;
         private float time;
         private Vector3 vel;
+        private float diveTimer; // 击掌俯冲动画剩余时间
+
+        /// <summary>击掌时调用：燕子短暂俯冲到角色右前方"迎击"，随后飞回伴飞位。</summary>
+        public void PlayHighFive()
+        {
+            diveTimer = 0.6f;
+        }
 
         private static Material matBody;
         private static Material matWing;
@@ -106,6 +113,14 @@ namespace CoinRushVR
             {
                 Vector3 desired = target.position + offset
                     + Vector3.up * (Mathf.Sin(time * bobSpeed) * bobAmplitude);
+
+                // 击掌俯冲：短暂飞到角色右前方（手可及处）迎击，再 SmoothDamp 飞回
+                if (diveTimer > 0f)
+                {
+                    diveTimer -= Time.deltaTime;
+                    desired = target.position + new Vector3(0.9f, 1.3f, 0.6f);
+                }
+
                 Vector3 pos = Vector3.SmoothDamp(transform.position, desired, ref vel, followDamping);
                 transform.position = pos;
                 // 朝向前进方向（+Z），略微跟随目标横移倾斜

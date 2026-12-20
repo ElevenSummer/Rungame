@@ -234,6 +234,12 @@ namespace CoinRushVR
 
         private void PickLandmark(Transform anchor, int kind)
         {
+            // 把当前地标类型写进 anchor 名字（如 LandmarkL_3#2），供打卡系统读取
+            string baseName = anchor.name;
+            int hash = baseName.IndexOf('#');
+            if (hash >= 0) baseName = baseName.Substring(0, hash);
+            anchor.name = baseName + "#" + kind;
+
             for (int i = 0; i < anchor.childCount; i++)
             {
                 Transform child = anchor.GetChild(i);

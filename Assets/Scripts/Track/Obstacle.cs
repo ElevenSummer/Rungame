@@ -52,6 +52,22 @@ namespace CoinRushVR
             }
 
             if (!safe) GameFlow.Instance?.HitObstacle();
+            else enteredSafely = true; // 记录：玩家以正确姿态进入（可判定完美闪避）
+        }
+
+        private bool enteredSafely;
+
+        private void OnTriggerExit(Collider other)
+        {
+            PlayerController player = other.GetComponent<PlayerController>();
+            if (player == null) return;
+            // 安全穿过障碍且本局仍在进行 → 完美闪避（擦身而过的爽感）
+            if (enteredSafely && player.State != PlayerState.Hit &&
+                GameFlow.Instance != null && GameFlow.Instance.IsRunning)
+            {
+                GameFlow.Instance.PerfectDodge();
+            }
+            enteredSafely = false;
         }
     }
 }
